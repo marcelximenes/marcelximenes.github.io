@@ -695,6 +695,35 @@
         flex-wrap: wrap;
         margin-top: 32px;
       }
+      .vault-head.one {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      a.chip {
+        text-decoration: none;
+      }
+      .vgal {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 12px;
+        margin-top: 24px;
+      }
+      .vgal figure {
+        margin: 0;
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--surface);
+      }
+      .vgal img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4/3;
+        object-fit: cover;
+      }
+      .vgal figcaption {
+        padding: 10px 12px;
+        font-size: 14px;
+        color: var(--muted);
+      }
       .chip {
         font: inherit;
         font-size: 15px;
@@ -865,6 +894,12 @@
       .art img.shot {
         position: absolute;
         display: block;
+      }
+      .art img.shot.full {
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
       }
       .art img.web {
         inset: 0;
@@ -1338,6 +1373,10 @@
         flex-wrap: wrap;
         gap: 8px;
       }
+      .tl .how,
+      .tl p.out {
+        display: none;
+      } /* escondidos a pedido do Marcel em 01/12; o conteúdo segue nos dados */
       .tl .how li {
         font-size: 13px;
         padding: 4px 10px;
@@ -1469,6 +1508,166 @@
         margin-top: 18px;
         max-width: 760px;
         aspect-ratio: 16/9;
+      }
+      .sysmap {
+        margin: 18px 0 0;
+        max-width: 760px;
+        color: var(--ink);
+      }
+      .sysmap .sm-scroll {
+        overflow-x: auto;
+        background: var(--surface);
+        border-radius: 14px;
+        padding: 12px;
+      }
+      .sysmap svg {
+        display: block;
+        width: 100%;
+        min-width: 560px;
+        height: auto;
+      }
+      .sysmap .sm-box {
+        fill: var(--bg);
+        stroke: var(--line);
+        stroke-width: 1.5;
+      }
+      .sysmap .sm-base {
+        fill: var(--ink);
+        stroke: none;
+      }
+      .sysmap .sm-t {
+        font-size: 16px;
+        font-weight: 600;
+        text-anchor: middle;
+        fill: var(--ink);
+      }
+      .sysmap .sm-s {
+        font-size: 12.5px;
+        text-anchor: middle;
+        fill: var(--muted);
+      }
+      .sysmap .sm-base ~ text {
+        fill: var(--bg);
+      }
+      .sysmap .sm-l {
+        stroke: currentColor;
+        stroke-width: 1.5;
+        opacity: 0.55;
+      }
+      .sysmap .sm-e {
+        font-size: 12.5px;
+        text-anchor: middle;
+        fill: var(--body);
+        paint-order: stroke;
+        stroke: var(--surface);
+        stroke-width: 6px;
+        stroke-linejoin: round;
+      }
+      .sysmap figcaption {
+        margin-top: 8px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .mods {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 12px;
+        margin-top: 18px;
+        max-width: 760px;
+      }
+      .tl-sep {
+        position: relative;
+        z-index: 1;
+        margin: clamp(8px, 2vw, 20px) 0 clamp(20px, 3vw, 32px);
+      }
+      .tl-sep:first-child {
+        margin-top: 0;
+      }
+      .tl-sep h3 {
+        display: inline-block;
+        margin: 0;
+        padding: 6px 16px;
+        border-radius: 999px;
+        background: var(--ink);
+        color: var(--bg);
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      .tl .gal {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 18px;
+        max-width: 760px;
+      }
+      .tl .gal .fig-img {
+        margin: 0;
+        aspect-ratio: 16/10;
+      }
+      @media (max-width: 600px) {
+        .tl .gal {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      .dstats {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 12px;
+        margin-top: 18px;
+        max-width: 760px;
+      }
+      .dstat {
+        background: var(--surface);
+        border-radius: 12px;
+        padding: 14px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .dstat b {
+        font-size: 26px;
+        line-height: 1.1;
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .dstat span {
+        font-size: 14px;
+        line-height: 1.4;
+        color: var(--body);
+      }
+      .tl p.dnote {
+        font-size: 13px;
+        color: var(--muted);
+        margin-top: 8px;
+      }
+      .mod {
+        background: var(--surface);
+        border-radius: 12px;
+        padding: 14px 16px;
+      }
+      .mod h4 {
+        margin: 0 0 8px;
+        font-size: 16px;
+        color: var(--ink);
+      }
+      .mod dl {
+        margin: 0;
+        display: grid;
+        gap: 8px;
+      }
+      .mod dt {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--muted);
+        letter-spacing: 0.02em;
+      }
+      .mod dd {
+        margin: 2px 0 0;
+        font-size: 14.5px;
+        line-height: 1.45;
+        color: var(--body);
       }
       .turn {
         background: #f0e6d2;
@@ -1878,21 +2077,21 @@
         width: auto;
         max-width: 170px;
         object-fit: contain;
-        filter: grayscale(1) brightness(0) invert(0.92);
-        opacity: 0.75;
+        filter: grayscale(1) invert(0.88) contrast(1.1);
+        opacity: 0.8;
         transition: opacity 0.25s;
       }
       a.mq-i:hover img {
         opacity: 1;
       }
       :root[data-theme='light'] .mq-i img {
-        filter: grayscale(1) brightness(0);
-        opacity: 0.65;
+        filter: grayscale(1);
+        opacity: 0.75;
       }
       @media (prefers-color-scheme: light) {
         :root:not([data-theme='dark']) .mq-i img {
-          filter: grayscale(1) brightness(0);
-          opacity: 0.65;
+          filter: grayscale(1);
+          opacity: 0.75;
         }
       }
       .marquee.small .mq-i {
@@ -2102,7 +2301,6 @@
           <a href="#cases" data-t="navCases">Cases</a>
           <a href="#experiencia" data-t="navXp">Experiência</a>
           <a href="#vault" data-t="navVault">Vault</a>
-          <a href="#journal" data-t="navJournal">Journal</a>
           <a href="#contato" data-t="navContact">Contato</a>
         </nav>
         <button class="btn primary cta-s" type="button" data-open="proposal">
@@ -2350,6 +2548,15 @@
             skip: 'Pular para o conteúdo',
             storyIntro: 'Introdução e contexto',
             storyPT: 'Pessoas e tensão',
+            modF: 'Para que serve',
+            perW: 'Quem é',
+            perN: 'O que precisa',
+            perP: 'Onde trava',
+            modU: 'Quem usa',
+            modP: 'Onde doía',
+            storyPG: 'Problemas e objetivos',
+            storyProb: 'Problemas',
+            storyGoal: 'Objetivos',
             stepHow: 'Como',
             stepOut: 'O que saiu daqui',
             storyPeople: 'As pessoas',
@@ -2387,7 +2594,11 @@
               'O que eu construo fora do trabalho: apps para o meu dia a dia, estudos e ferramentas. É onde testo ideias, IA e design system no uso real.',
             teaserCta: 'Abrir o Vault',
             vaultLede:
-              'Projetos pessoais que construo para o meu próprio dia a dia. É onde testo ideias, IA e design system no uso real.',
+              'O que eu faço fora do trabalho: projetos pessoais, textos e fotos. É onde testo ideias, IA e design system no uso real.',
+            galLede: 'Fotos que eu tiro pelo caminho.',
+            galEmptyH: 'As primeiras fotos estão a caminho',
+            galEmptyP:
+              'Esta galeria vai reunir fotos minhas, de viagens, do dia a dia e do que me chama a atenção.',
             projects: 'Projetos',
             blog: 'Blog',
             all2: 'Todos',
@@ -2459,6 +2670,15 @@
             skip: 'Skip to content',
             storyIntro: 'Introduction and context',
             storyPT: 'People and tension',
+            modF: 'What it is for',
+            perW: 'Who they are',
+            perN: 'What they need',
+            perP: 'Where it gets stuck',
+            modU: 'Who uses it',
+            modP: 'Where it hurt',
+            storyPG: 'Problems and goals',
+            storyProb: 'Problems',
+            storyGoal: 'Goals',
             stepHow: 'How',
             stepOut: 'What came out of it',
             storyPeople: 'The people',
@@ -2496,7 +2716,11 @@
               'What I build outside work: apps for my own daily life, studies and tools. It is where I test ideas, AI and design systems in real use.',
             teaserCta: 'Open the Vault',
             vaultLede:
-              'Side projects I build for my own daily life. It is where I test ideas, AI and design systems in real use.',
+              'What I make outside work: side projects, writing and photos. It is where I test ideas, AI and design systems in real use.',
+            galLede: 'Photos I take along the way.',
+            galEmptyH: 'The first photos are on their way',
+            galEmptyP:
+              'This gallery will gather my photos, from trips, everyday life and whatever catches my eye.',
             projects: 'Projects',
             blog: 'Blog',
             all2: 'All',
@@ -2743,6 +2967,8 @@
                 'Professores sobrecarregados, diretores, coordenação pedagógica e famílias da rede municipal do Recife, muitas delas preenchendo tudo pelo celular, sem familiaridade com formulários online.',
               tension:
                 'Sistemas legados que todo mundo já tinha aprendido a usar mal. 60% das tarefas diárias dos professores estavam concentradas em só três fluxos, justamente os piores.',
+              prob: 'Sistemas legados que todo mundo tinha aprendido a usar mal: 60% das tarefas diárias dos professores ficavam em só três fluxos, justamente os piores. A matrícula exigia deslocamento e fila, muitas famílias nunca tinham preenchido um formulário online, e os avisos da escola competiam com correntes de WhatsApp e papel impresso.',
+              goal: 'Professor lançando notas, frequência e atividades de uma turma em menos de 2 minutos por dia. Matrícula online que o responsável conclui sozinho, pelo celular. Um canal oficial confiável entre escola e família, e uma base única para todos os módulos da rede.',
               turn: 'O usuário com menor letramento digital define o teto de qualidade do sistema.',
               craft: [
                 {
@@ -2779,6 +3005,8 @@
                 "Overloaded teachers, principals, pedagogical staff and families across Recife's municipal schools, many of them filling everything in on a phone, unfamiliar with online forms.",
               tension:
                 "Legacy systems everyone had learned to use badly. 60% of teachers' daily tasks sat in just three workflows, precisely the worst ones.",
+              prob: "Legacy systems everyone had learned to use badly: 60% of teachers' daily tasks sat in just three workflows, precisely the worst ones. Enrollment meant travel and queues, many families had never filled in an online form, and school notices competed with WhatsApp chains and printed paper.",
+              goal: 'Teachers entering grades, attendance and activities for a class in under 2 minutes a day. Online enrollment that guardians complete on their own, on a phone. A trustworthy official channel between school and family, and one shared base for every module in the network.',
               turn: 'The user with the lowest digital literacy sets the quality ceiling of the system.',
               craft: [
                 {
@@ -3202,7 +3430,7 @@
             {
               ic: 'local',
               b: 'Local-first',
-              s: 'Os dados ficam no aparelho: memor.io, Books.io, musichive e financ.io funcionam sem depender de nuvem.',
+              s: 'Os dados ficam no aparelho: memor.io, Books.io e financ.io funcionam sem depender de nuvem.',
             },
             {
               ic: 'layers',
@@ -3219,7 +3447,7 @@
             {
               ic: 'local',
               b: 'Local-first',
-              s: 'Data stays on the device: memor.io, Books.io, musichive and financ.io work without relying on the cloud.',
+              s: 'Data stays on the device: memor.io, Books.io and financ.io work without relying on the cloud.',
             },
             {
               ic: 'layers',
@@ -3236,7 +3464,7 @@
 
         const CX = {
           stefanini: {
-            name: { pt: 'Time de UX da Stefanini', en: 'Stefanini UX team' },
+            name: { pt: 'Designing Operations', en: 'Designing Operations' },
             pt: {
               sum: 'Como um time de 6 designers pouco acionado, dentro de uma consultoria grande, virou uma área de 20 pessoas chamada antes de o projeto começar.',
               ctx: [
@@ -3386,138 +3614,120 @@
             pt: {
               sum: 'Plataforma financeira digital para clientes do Banco Volvo acompanharem contratos de financiamento de frota: saldo, boletos e histórico, sem ligar para ninguém.',
               ctx: [
-                'O Banco Volvo financia a frota de empresas que operam com caminhões. Quem acompanha esses contratos é o gestor de frota, uma pessoa que passa o dia resolvendo a operação e não tem tempo para ficar na linha com a central.',
-                'Antes do projeto, toda a rotina financeira dos contratos passava por telefone e e-mail. O objetivo era levar essa rotina para uma plataforma digital própria, com Negócio, Finanças e TI decidindo juntos desde o primeiro dia, e com uma regra: só entra o que o gestor realmente usa.',
+                'O Banco Volvo financia a frota de empresas que vivem de transporte. Do outro lado de cada contrato está um gestor de frota: alguém que passa o dia garantindo que os caminhões rodem e a carga chegue, e que não pode parar a operação para resolver papelada.',
+                'Mesmo assim, toda a rotina financeira dos contratos passava por telefone e e-mail. Para saber quanto ainda devia ou emitir um boleto, o gestor ligava para a central, se autenticava, pedia, esperava e baixava um anexo: sete interações para um único boleto.',
+                'A aposta foi uma plataforma digital própria, com Negócio, Finanças e TI decidindo juntos desde o primeiro dia e uma regra simples: só entra o que o gestor realmente usa. O ganho esperado era devolver esse tempo à operação e tirar da central as ligações que não precisavam existir.',
               ],
               facts: [
                 { k: 'Cliente', v: 'Banco Volvo' },
                 { k: 'Setor', v: 'Fintech B2B · financiamento de frota' },
-                { k: 'Entrega', v: 'Plataforma digital de autoatendimento para clientes' },
+                { k: 'Perfis', v: 'Gestores de frota das empresas clientes' },
                 { k: 'Meu papel', v: 'Estratégia de UX e pesquisa com usuários, pela Stefanini' },
-                { k: 'Alcance', v: 'Brasil, depois Peru e Chile' },
-                {
-                  k: 'Métodos',
-                  v: 'Lean Inception, entrevistas contextuais, testes de usabilidade, design system',
-                },
               ],
+              prob: 'Saldo, boleto e histórico de pagamento passavam por telefone e e-mail, e emitir um único boleto levava sete interações. Cada área do banco chegava com a sua visão do produto, e o risco era construir um app completo que o gestor não teria tempo de usar.',
+              goal: 'Saldo, boleto e histórico em menos de três toques. Boleto emitido sem falar com ninguém. Um produto que Negócio, Finanças e TI defendessem juntos, pronto para crescer para outros países.',
               steps: [
+                { sep: 'Discovery' },
                 {
                   ph: 'discover',
                   t: 'Todo mundo na mesma sala',
-                  d: 'O discovery foi uma Lean Inception de cinco dias com Negócio, Finanças e TI juntos, ao mesmo tempo. Envolver todas as áreas desde o começo, em vez de entrevistar silo por silo, evitou o retrabalho de alinhar tarde e acelerou a priorização.',
-                  how: ['Lean Inception', 'Workshops de persona e jornada'],
-                  out: 'Hipóteses de valor documentadas, prontas para validar nas sprints seguintes.',
+                  d: 'O discovery começou com uma Lean Inception de cinco dias, com Negócio, Finanças e TI juntos, ao mesmo tempo. Envolver todas as áreas desde o começo, em vez de entrevistar silo por silo, evitou o retrabalho de alinhar tarde, acelerou a priorização e deixou as hipóteses de valor documentadas para validar nas sprints.',
                   img: '01',
                 },
                 {
                   ph: 'discover',
                   t: 'Ver o trabalho, não só ouvir sobre ele',
-                  d: 'Entrevistas contextuais com gestores de frota reais, olhando os fluxos que eles executam de fato, não só os que descrevem. Os workshops de persona e jornada marcaram os pontos críticos de atrito na rotina financeira.',
-                  how: ['Entrevistas contextuais', 'Mapa de atritos'],
-                  out: 'O achado que guiou o resto: eles não queriam um app completo. Queriam saldo, boleto e histórico em menos de três toques.',
+                  d: 'Entrevistas contextuais com gestores de frota reais, olhando os fluxos que eles executam de fato, não só os que descrevem, e workshops de persona e jornada para marcar os pontos de atrito da rotina financeira. O achado que guiou o resto: eles não queriam um app completo. Queriam saldo, boleto e histórico em menos de três toques.',
                   img: '02',
                 },
+                { sep: 'Ideação' },
                 {
                   ph: 'define',
                   t: 'Cortar o ruído',
-                  d: 'Cada funcionalidade foi avaliada pelo impacto real no usuário, não por preferência interna ou lógica de negócio isolada. O que não servia às três tarefas principais saiu do MVP, porque ruído gera abandono.',
-                  how: ['Priorização por impacto', 'Backlog orientado a tarefas'],
-                  out: 'Um MVP desenhado em torno de três tarefas, e um critério claro para dizer não.',
+                  d: 'Cada funcionalidade foi avaliada pelo impacto real no gestor, não por preferência interna ou lógica de negócio isolada. O que não servia às três tarefas principais saiu do MVP, porque ruído gera abandono. O time ganhou um critério claro para dizer não.',
                 },
                 {
                   ph: 'design',
                   t: 'Zero dúvida na jornada',
-                  d: 'A arquitetura partiu de um princípio: cada tela responde à pergunta do usuário antes de ele precisar procurar. Isso levou a decisões deliberadas, como menos passos nos fluxos críticos, microcopy redundante eliminado e estados de erro que se resolvem sem suporte humano.',
-                  how: [
-                    'Arquitetura da informação',
-                    'Fluxos críticos',
-                    'Design system desde a sprint 1',
-                  ],
-                  out: 'A home abre no saldo do contrato ativo, e a emissão de boleto caiu de sete interações para dois passos.',
+                  d: 'A arquitetura partiu de um princípio: cada tela responde à pergunta do usuário antes de ele precisar procurar. Daí vieram decisões deliberadas, como menos passos nos fluxos críticos, microcopy redundante eliminado e estados de erro que se resolvem sem suporte humano. A home passou a abrir no saldo do contrato ativo, e a emissão de boleto caiu de sete interações para dois passos.',
                   img: '03',
                 },
                 {
                   ph: 'test',
                   t: 'Validar com quem usa, a cada sprint',
-                  d: 'Testes de usabilidade com gestores de frota reais, não com substitutos internos. Cada ciclo gerou um relatório estruturado de achados, com mudanças de interface justificadas por comportamento observado e revalidadas antes de ir para produção.',
-                  how: ['Testes de usabilidade', 'Relatório por ciclo'],
-                  out: 'Cada decisão de design ficou rastreável a um comportamento observado.',
+                  d: 'Testes de usabilidade com gestores de frota reais, não com substitutos internos. Cada ciclo gerou um relatório de achados, e nenhuma mudança de interface seguia adiante sem ser justificada por comportamento observado e revalidada.',
                 },
+                { sep: 'Delivery' },
                 {
-                  ph: 'align',
-                  t: 'O negócio como aliado',
-                  d: 'Toda sprint terminava com uma apresentação estruturada às lideranças das áreas, orientada por critérios de negócio, não por validação estética. O objetivo era checar aderência ao modelo financeiro e aos padrões do setor antes de qualquer linha de código.',
-                  how: ['Review de sprint com lideranças'],
-                  out: 'Menos resistência interna, líderes como coautores do produto e nenhum retrabalho de última hora.',
+                  ph: 'deliver',
+                  t: 'Design system desde a primeira sprint, e o negócio junto',
+                  d: 'O design system começou junto com o produto, para que cada tela nova já nascesse consistente. Toda sprint terminava com uma apresentação às lideranças das áreas, orientada por critérios de negócio, não por aprovação estética, para checar aderência ao modelo financeiro e aos padrões do setor antes de qualquer linha de código. Os líderes viraram coautores do produto, sem retrabalho de última hora.',
+                },
+                { sep: 'Produção' },
+                {
+                  ph: 'test',
+                  t: 'No ar no Brasil, depois no Peru e no Chile',
+                  d: 'A plataforma entrou em produção no Brasil e depois foi levada para o Peru e o Chile. Mais de 90% do fluxo financeiro dos contratos migrou para o digital, as ligações à central caíram e os gestores passaram a voltar todo mês, sem campanha nem notificação.',
                 },
               ],
             },
             en: {
               sum: 'A digital finance platform for Volvo Bank customers to follow fleet financing contracts: balance, invoices and history, without calling anyone.',
               ctx: [
-                'Volvo Bank finances the fleets of companies that run trucks. The person who follows these contracts is the fleet manager, someone who spends the day keeping operations moving and has no time to wait on the line with a call center.',
-                'Before the project, the whole financial routine of the contracts went through phone and email. The goal was to bring it into a dedicated digital platform, with Business, Finance and IT deciding together from day one, and one rule: only what the manager actually uses goes in.',
+                'Volvo Bank finances the fleets of companies that live off transport. On the other side of every contract is a fleet manager: someone who spends the day keeping trucks on the road and cargo arriving, and who cannot stop operations to deal with paperwork.',
+                'Even so, the whole financial routine of the contracts went through phone and email. To find out how much was still owed or to issue an invoice, the manager called the help desk, authenticated, asked, waited and downloaded an attachment: seven interactions for a single invoice.',
+                'The bet was a dedicated digital platform, with Business, Finance and IT deciding together from day one and one simple rule: only what the manager actually uses goes in. The expected gain was to give that time back to operations and take off the help desk the calls that did not need to exist.',
               ],
               facts: [
                 { k: 'Client', v: 'Volvo Bank' },
                 { k: 'Sector', v: 'B2B fintech · fleet financing' },
-                { k: 'Delivery', v: 'Self-service digital platform for customers' },
+                { k: 'Profiles', v: 'Fleet managers at client companies' },
                 { k: 'My role', v: 'UX strategy and user research, through Stefanini' },
-                { k: 'Reach', v: 'Brazil, then Peru and Chile' },
-                {
-                  k: 'Methods',
-                  v: 'Lean Inception, contextual interviews, usability testing, design system',
-                },
               ],
+              prob: 'Balances, invoices and payment history went through phone and email, and issuing a single invoice took seven interactions. Each area of the bank arrived with its own view of the product, and the risk was building a complete app the manager would have no time to use.',
+              goal: 'Balance, invoice and history in under three taps. Invoices issued without talking to anyone. A product that Business, Finance and IT would stand behind together, ready to grow into other countries.',
               steps: [
+                { sep: 'Discovery' },
                 {
                   ph: 'discover',
                   t: 'Everyone in the same room',
-                  d: 'Discovery was a five-day Lean Inception with Business, Finance and IT together, at the same time. Involving every area from the start, instead of interviewing silo by silo, avoided late alignment rework and sped up prioritization.',
-                  how: ['Lean Inception', 'Persona and journey workshops'],
-                  out: 'Documented value hypotheses, ready to validate in the following sprints.',
+                  d: 'Discovery started with a five-day Lean Inception, with Business, Finance and IT together, at the same time. Involving every area from the start, instead of interviewing silo by silo, avoided late alignment rework, sped up prioritization and left value hypotheses documented for the sprints to validate.',
                   img: '01',
                 },
                 {
                   ph: 'discover',
                   t: 'Watch the work, not just hear about it',
-                  d: 'Contextual interviews with real fleet managers, looking at the workflows they actually run, not only the ones they describe. Persona and journey workshops marked the critical friction points in their financial routine.',
-                  how: ['Contextual interviews', 'Friction map'],
-                  out: 'The finding that guided everything else: they did not want a complete app. They wanted balance, invoice and history in under three taps.',
+                  d: 'Contextual interviews with real fleet managers, looking at the workflows they actually run, not only the ones they describe, plus persona and journey workshops to mark the friction points in their financial routine. The finding that guided everything else: they did not want a complete app. They wanted balance, invoice and history in under three taps.',
                   img: '02',
                 },
+                { sep: 'Ideation' },
                 {
                   ph: 'define',
                   t: 'Cut the noise',
-                  d: 'Every feature was weighed by its real impact on the user, not by internal preference or isolated business logic. Whatever did not serve the three core jobs left the MVP, because noise drives abandonment.',
-                  how: ['Impact-based prioritization', 'Job-driven backlog'],
-                  out: 'An MVP built around three jobs, and a clear criterion for saying no.',
+                  d: 'Every feature was weighed by its real impact on the manager, not by internal preference or isolated business logic. Whatever did not serve the three core jobs left the MVP, because noise drives abandonment. The team gained a clear criterion for saying no.',
                 },
                 {
                   ph: 'design',
                   t: 'Zero doubt along the journey',
-                  d: "The architecture started from one principle: each screen answers the user's question before they have to look for it. That led to deliberate choices: fewer steps in critical flows, redundant microcopy removed and error states that resolve without human support.",
-                  how: [
-                    'Information architecture',
-                    'Critical flows',
-                    'Design system from sprint 1',
-                  ],
-                  out: 'The home screen opens on the active contract balance, and issuing an invoice went from seven interactions to two steps.',
+                  d: "The architecture started from one principle: each screen answers the user's question before they have to look for it. That led to deliberate choices: fewer steps in critical flows, redundant microcopy removed and error states that resolve without human support. The home screen now opens on the active contract balance, and issuing an invoice went from seven interactions to two steps.",
                   img: '03',
                 },
                 {
                   ph: 'test',
                   t: 'Validate with real users, every sprint',
-                  d: 'Usability tests with real fleet managers, not internal proxies. Each cycle produced a structured findings report, with interface changes justified by observed behavior and revalidated before going to production.',
-                  how: ['Usability testing', 'Report per cycle'],
-                  out: 'Every design decision became traceable to an observed behavior.',
+                  d: 'Usability tests with real fleet managers, not internal proxies. Each cycle produced a findings report, and no interface change moved forward unless it was justified by observed behavior and revalidated.',
                 },
+                { sep: 'Delivery' },
                 {
-                  ph: 'align',
-                  t: 'Business as an ally',
-                  d: 'Each sprint ended with a structured presentation to the leaders of each area, framed by business criteria rather than aesthetic approval. The goal was to check fit with the financial model and industry standards before a single line of code.',
-                  how: ['Sprint review with leadership'],
-                  out: 'Less internal resistance, leaders as co-owners of the product and no last-minute rework.',
+                  ph: 'deliver',
+                  t: 'A design system from sprint one, with the business alongside',
+                  d: 'The design system started together with the product, so every new screen was born consistent. Each sprint ended with a presentation to the leaders of each area, framed by business criteria rather than aesthetic approval, to check fit with the financial model and industry standards before any code was written. Leaders became co-authors of the product, with no last-minute rework.',
+                },
+                { sep: 'In production' },
+                {
+                  ph: 'test',
+                  t: 'Live in Brazil, then Peru and Chile',
+                  d: "The platform went live in Brazil and was later taken to Peru and Chile. Over 90% of the contracts' financial flow moved to digital, help desk calls dropped and managers kept coming back every month, with no campaign or notification.",
                 },
               ],
             },
@@ -3531,138 +3741,354 @@
             pt: {
               sum: 'Um conjunto de sistemas para a rede municipal de ensino do Recife: diário de classe, plano de aula, portal, matrícula online e acompanhamento pedagógico.',
               ctx: [
-                'A Secretaria de Educação do Recife administra centenas de escolas, com professores, coordenação, direção, alunos e famílias usando sistemas para tarefas muito diferentes. Os sistemas existentes eram legados, e todo mundo já tinha aprendido a contornar os problemas deles.',
-                'O projeto substituiu esse legado por um ecossistema de módulos sobre a mesma infraestrutura. O desafio era atender perfis com necessidades e níveis de letramento digital muito distantes, incluindo famílias que nunca tinham preenchido um formulário online, sem que a complexidade de um perfil pesasse sobre o outro.',
+                'A Secretaria de Educação do Recife cuida da rede municipal de ensino: mais de 300 escolas e creches, cerca de 100 mil crianças e adolescentes da educação infantil ao fundamental, e milhares de professores. Para muitas famílias da cidade, conseguir a vaga na escola é o primeiro passo de tudo o que vem depois.',
+                'Só que o dia a dia da rede dependia de sistemas legados que todo mundo tinha aprendido a contornar. O professor gastava o intervalo entre uma aula e outra brigando com telas lentas para lançar nota e frequência. As famílias se deslocavam e enfrentavam fila para matricular os filhos, e os avisos da escola chegavam por correntes de WhatsApp ou papel impresso, dias depois, quando chegavam.',
+                'A aposta foi um ecossistema único (diário de classe, plano de aula, portal, matrícula online e acompanhamento pedagógico) em que cada perfil faz o que precisa sem carregar a complexidade do outro. O ganho esperado era devolver ao professor o tempo que é dos alunos, e fazer com que qualquer mãe, pai ou responsável, inclusive quem nunca preencheu um formulário online, garantisse a vaga do filho sozinho, pelo celular.',
               ],
               facts: [
                 { k: 'Cliente', v: 'Secretaria de Educação do Recife' },
                 { k: 'Setor', v: 'Setor público · educação básica' },
-                { k: 'Módulos', v: 'Diário de classe, plano de aula, portal, matrícula e SAAP' },
                 { k: 'Perfis', v: 'Professor, coordenação, direção e família' },
                 { k: 'Meu papel', v: 'Estratégia de UX e pesquisa com usuários, pela Stefanini' },
-                { k: 'Alcance', v: 'Toda a rede municipal, centenas de escolas' },
               ],
               steps: [
+                { sep: 'Discovery' },
                 {
                   ph: 'discover',
-                  t: 'Desmontar o legado para entender a realidade',
-                  d: 'O discovery começou pelos sistemas legados, não para copiar funcionalidade por funcionalidade, mas para separar o que os professores já tinham internalizado do que era a causa real das reclamações diárias. Comportamento aprendido, quando ignorado, vira barreira de adoção no produto novo.',
-                  how: ['Análise do legado', 'Mapa de comportamentos aprendidos'],
-                  out: 'Uma lista do que preservar e do que corrigir, antes de desenhar qualquer tela.',
+                  t: 'Mapear o ecossistema antes de desenhar',
+                  d: 'O primeiro passo foi entender o tamanho do que iríamos fazer: quais sistemas a rede usava, quem usava cada um e que informação passava de um para o outro. Sem esse mapa, cada módulo seria desenhado como uma ilha.',
+                  how: ['Mapa de sistemas', 'Fluxo de informação entre módulos'],
+                  map: {
+                    cap: 'Visão simplificada do ecossistema',
+                    base: ['Base comum da rede', 'escolas · turmas · alunos · professores'],
+                    nodes: [
+                      ['Matrícula online', 'famílias', 'novo aluno e vaga', 'in'],
+                      ['Portal', 'famílias e comunidade', 'avisos e vida escolar', 'out'],
+                      ['Diário de classe', 'professores', 'notas e frequência', 'both'],
+                      [
+                        'Plano de aula',
+                        'professores e coordenação',
+                        'séries e disciplinas',
+                        'both',
+                      ],
+                      ['SAAP', 'coordenação e direção', 'dados de sala', 'out'],
+                    ],
+                  },
+                  out: 'Uma visão única da rede: cinco sistemas apoiados na mesma base de escolas, turmas, alunos e professores.',
+                },
+                {
+                  ph: 'discover',
+                  t: 'Desmontar cada sistema legado',
+                  d: 'Depois, cada sistema legado foi mapeado: para que serve, quem usa e onde as pessoas sofrem. Não era para copiar funcionalidade por funcionalidade, e sim para separar o que os usuários já tinham internalizado do que causava as reclamações do dia a dia. Comportamento aprendido, quando ignorado, vira barreira de adoção no produto novo.',
+                  how: [
+                    'Análise do legado',
+                    'Funcionalidades e usuários por sistema',
+                    'Mapa de comportamentos aprendidos',
+                  ],
+                  mods: [
+                    {
+                      n: 'Diário de classe',
+                      f: 'Registro de notas, frequência e atividades de cada turma.',
+                      u: 'Professores',
+                      p: 'Lento para o pouco tempo entre aulas, e concentrava os fluxos mais usados, justamente os piores.',
+                    },
+                    {
+                      n: 'Plano de aula',
+                      f: 'Planejamento das aulas por série e disciplina, seguindo as diretrizes do MEC.',
+                      u: 'Professores e coordenação',
+                      p: 'Cada professor planejava sozinho, sem ver o que os colegas da mesma série faziam.',
+                    },
+                    {
+                      n: 'Matrícula',
+                      f: 'Entrada de novos alunos na rede municipal.',
+                      u: 'Famílias e secretarias das escolas',
+                      p: 'Exigia deslocamento e fila, e o caminho online precisava servir a quem nunca preencheu um formulário.',
+                    },
+                    {
+                      n: 'Portal',
+                      f: 'Canal oficial entre secretaria, escola e família.',
+                      u: 'Famílias e comunidade escolar',
+                      p: 'Perdia para correntes de WhatsApp e avisos impressos que chegavam dias depois.',
+                    },
+                    {
+                      n: 'SAAP',
+                      f: 'Acompanhamento pedagógico da rede.',
+                      u: 'Coordenação e direção',
+                      p: 'A visão do que acontecia em sala dependia de relatórios manuais.',
+                    },
+                  ],
+                  out: 'Uma lista do que preservar e do que corrigir em cada módulo, antes de desenhar qualquer tela.',
                   img: '01',
                 },
                 {
-                  ph: 'test',
-                  t: 'Pesquisa na escola, não no laboratório',
-                  d: 'Testes moderados com professores, diretores e secretários pedagógicos no ambiente real de uso, observando tarefas reais em vez de perguntar preferências declaradas.',
-                  how: ['Testes moderados em campo', 'Observação de tarefas'],
-                  out: '60% das tarefas diárias dos professores estavam em só três fluxos, justamente os piores do legado. Eles viraram a prioridade do backlog.',
+                  ph: 'discover',
+                  t: 'Mapear jornadas e personas',
+                  d: 'Com os sistemas entendidos, o foco passou para as pessoas por trás de cada processo. Mapeamos quem participa da matrícula, da rotina de sala (planejar, dar aula, registrar), do acompanhamento pedagógico e da comunicação entre escola e família, e onde cada jornada passa de uma pessoa para outra.',
+                  how: ['Personas', 'Jornadas por processo'],
+                  pers: [
+                    {
+                      n: 'Professor(a)',
+                      f: 'Dá aula para várias turmas, muitas vezes em mais de uma escola.',
+                      u: 'Registrar a aula rápido e voltar para os alunos.',
+                      p: 'Lançar nota e frequência no intervalo entre uma aula e outra.',
+                    },
+                    {
+                      n: 'Coordenação pedagógica',
+                      f: 'Acompanha o planejamento e o desempenho das turmas.',
+                      u: 'Ver o que acontece em sala sem esperar relatório.',
+                      p: 'Consolidar dados à mão, turma por turma.',
+                    },
+                    {
+                      n: 'Direção',
+                      f: 'Responde pela escola diante da secretaria e da comunidade.',
+                      u: 'Uma visão da escola inteira para decidir.',
+                      p: 'Informação espalhada em sistemas que não conversam.',
+                    },
+                    {
+                      n: 'Secretaria escolar',
+                      f: 'Equipe administrativa de cada escola.',
+                      u: 'Processar matrículas e cadastros sem retrabalho.',
+                      p: 'Filas e papelada no período de matrícula.',
+                    },
+                    {
+                      n: 'Família',
+                      f: 'Mãe, pai ou responsável, muitas vezes só com o celular.',
+                      u: 'Garantir a vaga e acompanhar a vida escolar do filho.',
+                      p: 'Formulários online difíceis e avisos que não chegam.',
+                    },
+                  ],
                 },
                 {
-                  ph: 'define',
-                  t: 'Um número como critério de aceite',
-                  d: 'Com dados de tempo coletados em campo, definimos que o professor precisava lançar notas, frequência e atividades de uma turma em menos de 2 minutos por dia. O número saiu da carga de aulas e do tempo entre uma aula e outra.',
-                  how: ['Benchmark de tempo', 'Critério de aceite por fluxo'],
-                  out: 'Fluxo que não cumpria a meta voltava para revisão. A avaliação deixou de ser "parece simples" e passou a ser "é rápido o bastante".',
+                  ph: 'discover',
+                  t: 'Entrevistas preliminares e dados de descoberta',
+                  d: 'Antes de qualquer tela, conversamos com quem vive esses processos todos os dias, nas próprias escolas. Também acompanhamos o uso real dos sistemas legados, observando professores, secretarias e famílias fazendo suas tarefas, para ver onde travavam e mapear tudo. Foi assim que descobrimos que 60% das tarefas diárias dos professores ficavam em só três fluxos, justamente os piores. As entrevistas e o acompanhamento deram os primeiros números para medir o antes e o depois.',
+                  how: [
+                    'Entrevistas semiestruturadas',
+                    'Acompanhamento de uso nos legados',
+                    'Visitas às escolas',
+                  ],
+                  stats: {
+                    note: 'Números provisórios, a confirmar com os dados do projeto.',
+                    items: [
+                      {
+                        n: '32',
+                        l: 'entrevistas: 12 professores, 6 coordenações, 4 direções e 10 famílias',
+                      },
+                      { n: '8', l: 'escolas visitadas, em diferentes regiões da cidade' },
+                      {
+                        n: '~11 min',
+                        l: 'por turma, por dia, para lançar nota e frequência no diário antigo',
+                      },
+                      {
+                        n: '7 em 10',
+                        l: 'famílias ouvidas usavam só o celular para acessar a internet',
+                      },
+                    ],
+                  },
                 },
+                { sep: 'Ideação' },
                 {
                   ph: 'design',
-                  t: 'Uma jornada por perfil, sobre a mesma base',
-                  d: 'Professor, coordenação, direção e família ganharam experiências próprias, com navegação e hierarquia calibradas para o que cada um precisa fazer. Não eram "visões" do mesmo sistema: eram jornadas independentes que compartilham infraestrutura.',
-                  how: ['Arquitetura multiperfil', 'Jornadas por perfil'],
-                  out: 'Ninguém carrega a complexidade do outro.',
+                  t: 'Protótipos conceituais e novas funcionalidades',
+                  d: 'Os módulos foram feitos em momentos diferentes, mas seguiram o mesmo processo. Cada um começou com protótipos conceituais, desenvolvidos junto com o mapeamento das novas funcionalidades que a Secretaria queria. Foi daí que saíram, por exemplo, uma jornada própria para cada perfil sobre a mesma base, em vez de "visões" do mesmo sistema, e o plano de aula como espaço compartilhado por série e disciplina, no lugar do planejamento isolado de cada professor.',
+                  how: ['Protótipos conceituais', 'Mapeamento de funcionalidades com o cliente'],
                   img: '04',
                 },
                 {
-                  ph: 'design',
-                  t: 'Plano de aula como prática coletiva',
-                  d: 'Cada professor planejava sozinho, sem ver o que colegas da mesma série ou disciplina estavam fazendo. O módulo criou um espaço compartilhado e estruturado, organizado por tema e etapa segundo as diretrizes do MEC, sem impor fluxos artificiais.',
-                  how: ['Co-design com coordenação', 'Taxonomia por tema e etapa'],
-                  out: 'Um processo isolado virou prática colaborativa.',
-                },
-                {
                   ph: 'test',
-                  t: 'Matrícula testada até funcionar sozinha',
-                  d: 'O público eram responsáveis com baixo letramento digital, muitas vezes pelo celular. O fluxo passou por várias rodadas de teste com responsáveis reais, não substitutos, usando quem tem menos familiaridade digital como parâmetro de aprovação: linguagem natural, sem jargão, progressão visual clara entre etapas.',
-                  how: ['Rodadas de teste com famílias', 'Revisão de linguagem'],
-                  out: 'Iterado até 95% concluírem a matrícula sem nenhuma ajuda.',
+                  t: 'Só avança com critério de aceite atendido',
+                  d: 'Todo protótipo era testado com usuários reais, além dos responsáveis pelo projeto na Secretaria, e só passava para a fase seguinte depois de cumprir os critérios de aceite. Os critérios eram números, não impressões: o professor precisava lançar notas, frequência e atividades de uma turma em menos de 2 minutos por dia, e a matrícula foi testada com responsáveis de baixo letramento digital até 95% concluírem sem nenhuma ajuda. Com os wireframes validados, o trabalho seguia para o delivery.',
+                  how: [
+                    'Testes com usuários reais',
+                    'Validação com o cliente',
+                    'Critérios de aceite por fluxo',
+                  ],
                 },
+                { sep: 'Delivery' },
                 {
                   ph: 'deliver',
-                  t: 'Um design system para vários módulos',
-                  d: 'Design system compartilhado entre diário, plano de aula, portal, matrícula e SAAP, com variantes documentadas e versionadas antes da implementação. Cada módulo foi especificado com todos os estados, inclusive conexão instável, dado desatualizado e permissão insuficiente, porque muitas escolas da rede têm internet ruim.',
-                  how: ['Design system', 'Especificação de estados e bordas'],
-                  out: 'Consistência para quem transita entre módulos e menos custo de handoff e manutenção.',
-                  img: '02',
+                  t: 'Design system novo, guias e prototipação',
+                  d: 'Com os wireframes aprovados, construímos um design system novo, compartilhado entre diário, plano de aula, portal, matrícula e SAAP, com variantes documentadas e versionadas antes da implementação, guias de uso para o time e protótipos de alta fidelidade. Cada módulo foi especificado com todos os estados, inclusive conexão instável, dado desatualizado e permissão insuficiente, porque muitas escolas da rede têm internet ruim.',
+                  how: ['Design system', 'Guias de uso', 'Protótipos de alta fidelidade'],
+                  gal: ['02', '03', '05', '06'],
+                },
+                { sep: 'Produção' },
+                {
+                  ph: 'test',
+                  t: 'Testes reais em produção',
+                  d: 'Com os módulos no ar, os testes continuaram com usuários reais, no uso do dia a dia das escolas e das famílias. O acompanhamento em produção mostrava onde ainda havia atrito e alimentava ajustes em ciclos curtos, sem esperar a próxima versão grande.',
+                  how: ['Acompanhamento em produção', 'Ajustes em ciclos curtos'],
                 },
               ],
             },
             en: {
               sum: "A set of systems for Recife's municipal school network: class journals, lesson plans, a portal, online enrollment and pedagogical monitoring.",
               ctx: [
-                "Recife's Education Department runs hundreds of schools, with teachers, coordinators, principals, students and families using systems for very different tasks. The existing systems were legacy, and everyone had learned to work around their problems.",
-                "The project replaced that legacy with an ecosystem of modules on shared infrastructure. The challenge was serving profiles with very different needs and levels of digital literacy, including families who had never filled in an online form, without one profile's complexity weighing on another.",
+                "Recife's Department of Education runs the city's municipal school network: more than 300 schools and daycare centers, about 100,000 children and teenagers from early childhood to middle school, and thousands of teachers. For many families in the city, securing a school place is the first step toward everything that comes after.",
+                'But the network ran on legacy systems everyone had learned to work around. Teachers spent the break between classes fighting slow screens to enter grades and attendance. Families had to travel and queue to enroll their children, and school notices arrived through WhatsApp chains or printed paper, days late, if at all.',
+                "The bet was a single ecosystem (class journal, lesson plans, portal, online enrollment and pedagogical monitoring) where each profile does what it needs without carrying anyone else's complexity. The expected gain was to give teachers back time that belongs to their students, and to let any mother, father or guardian, including people who had never filled in an online form, secure their child's place on their own, on a phone.",
               ],
               facts: [
                 { k: 'Client', v: 'Recife Department of Education' },
                 { k: 'Sector', v: 'Public sector · basic education' },
-                { k: 'Modules', v: 'Class journal, lesson plans, portal, enrollment and SAAP' },
                 { k: 'Profiles', v: 'Teacher, coordinator, principal and family' },
                 { k: 'My role', v: 'UX strategy and user research, through Stefanini' },
-                { k: 'Reach', v: 'The whole municipal network, hundreds of schools' },
               ],
               steps: [
+                { sep: 'Discovery' },
                 {
                   ph: 'discover',
-                  t: 'Take the legacy apart to understand reality',
-                  d: 'Discovery started with the legacy systems, not to copy them feature by feature, but to separate what teachers had already internalized from what truly caused the daily complaints. Learned behavior, when ignored, becomes an adoption barrier in the new product.',
-                  how: ['Legacy analysis', 'Map of learned behaviors'],
-                  out: 'A list of what to keep and what to fix, before any screen was drawn.',
+                  t: 'Map the ecosystem before designing',
+                  d: 'The first step was to understand the size of what we were taking on: which systems the network used, who used each one and what information flowed between them. Without that map, each module would have been designed as an island.',
+                  how: ['Systems map', 'Information flow between modules'],
+                  map: {
+                    cap: 'Simplified view of the ecosystem',
+                    base: ['Shared network base', 'schools · classes · students · teachers'],
+                    nodes: [
+                      ['Online enrollment', 'families', 'new student and place', 'in'],
+                      ['Portal', 'families and community', 'notices and school life', 'out'],
+                      ['Class journal', 'teachers', 'grades and attendance', 'both'],
+                      ['Lesson plans', 'teachers and coordinators', 'grades and subjects', 'both'],
+                      ['SAAP', 'coordinators and principals', 'classroom data', 'out'],
+                    ],
+                  },
+                  out: 'One view of the whole network: five systems resting on the same base of schools, classes, students and teachers.',
+                },
+                {
+                  ph: 'discover',
+                  t: 'Take each legacy system apart',
+                  d: 'Then each legacy system was mapped: what it is for, who uses it and where people struggle. The point was not to copy them feature by feature, but to separate what users had already internalized from what truly caused the daily complaints. Learned behavior, when ignored, becomes an adoption barrier in the new product.',
+                  how: [
+                    'Legacy analysis',
+                    'Features and users per system',
+                    'Map of learned behaviors',
+                  ],
+                  mods: [
+                    {
+                      n: 'Class journal',
+                      f: 'Grades, attendance and activities for each class.',
+                      u: 'Teachers',
+                      p: 'Too slow for the little time between classes, and it held the most used flows, precisely the worst ones.',
+                    },
+                    {
+                      n: 'Lesson plans',
+                      f: 'Lesson planning by grade and subject, following Ministry of Education guidelines.',
+                      u: 'Teachers and coordinators',
+                      p: 'Each teacher planned alone, with no view of what colleagues in the same grade were doing.',
+                    },
+                    {
+                      n: 'Enrollment',
+                      f: 'How new students enter the municipal network.',
+                      u: 'Families and school offices',
+                      p: 'It meant travel and queues, and the online path had to work for people who had never filled in a form.',
+                    },
+                    {
+                      n: 'Portal',
+                      f: 'The official channel between department, school and family.',
+                      u: 'Families and the school community',
+                      p: 'It lost out to WhatsApp chains and printed notices that arrived days late.',
+                    },
+                    {
+                      n: 'SAAP',
+                      f: 'Pedagogical monitoring across the network.',
+                      u: 'Coordinators and principals',
+                      p: 'The view of what happened in class depended on manual reports.',
+                    },
+                  ],
+                  out: 'A list of what to keep and what to fix in each module, before any screen was drawn.',
                   img: '01',
                 },
                 {
-                  ph: 'test',
-                  t: 'Research in schools, not in a lab',
-                  d: 'Moderated tests with teachers, principals and pedagogical staff in their real environment, observing real tasks instead of asking for stated preferences.',
-                  how: ['Moderated field tests', 'Task observation'],
-                  out: "60% of teachers' daily tasks sat in just three workflows, the worst ones in the legacy. They became the top of the backlog.",
+                  ph: 'discover',
+                  t: 'Map journeys and personas',
+                  d: 'With the systems understood, the focus moved to the people behind each process. We mapped who takes part in enrollment, in the classroom routine (planning, teaching, recording), in pedagogical monitoring and in school-family communication, and where each journey passes from one person to another.',
+                  how: ['Personas', 'Journeys per process'],
+                  pers: [
+                    {
+                      n: 'Teacher',
+                      f: 'Teaches several classes, often in more than one school.',
+                      u: 'Record the class quickly and get back to students.',
+                      p: 'Entering grades and attendance in the break between classes.',
+                    },
+                    {
+                      n: 'Pedagogical coordinator',
+                      f: 'Follows the planning and performance of each class.',
+                      u: 'See what happens in class without waiting for reports.',
+                      p: 'Consolidating data by hand, class by class.',
+                    },
+                    {
+                      n: 'Principal',
+                      f: 'Answers for the school to the department and the community.',
+                      u: 'A view of the whole school to make decisions.',
+                      p: 'Information scattered across systems that do not talk to each other.',
+                    },
+                    {
+                      n: 'School office',
+                      f: 'The administrative team of each school.',
+                      u: 'Process enrollments and records without rework.',
+                      p: 'Queues and paperwork during enrollment season.',
+                    },
+                    {
+                      n: 'Family',
+                      f: 'Mother, father or guardian, often with only a phone.',
+                      u: "Secure a place and follow their child's school life.",
+                      p: 'Hard online forms and notices that never arrive.',
+                    },
+                  ],
                 },
                 {
-                  ph: 'define',
-                  t: 'A number as the acceptance criterion',
-                  d: 'Using time data collected in the field, we set a target: a teacher must enter grades, attendance and activities for a class in under 2 minutes a day. The number came from teaching loads and the time between classes.',
-                  how: ['Time benchmark', 'Acceptance criterion per flow'],
-                  out: 'Flows that missed the target went back for review. Evaluation moved from "seems simple" to "is fast enough".',
+                  ph: 'discover',
+                  t: 'Early interviews and discovery data',
+                  d: "Before any screen, we talked to the people who live these processes every day, in their own schools. We also followed real use of the legacy systems, watching teachers, school offices and families do their tasks, to see where they got stuck and map everything. That is how we found that 60% of teachers' daily tasks sat in just three workflows, precisely the worst ones. Interviews and usage observation gave us the first numbers to measure before and after.",
+                  how: ['Semi-structured interviews', 'Legacy usage observation', 'School visits'],
+                  stats: {
+                    note: 'Provisional figures, to be confirmed with project data.',
+                    items: [
+                      {
+                        n: '32',
+                        l: 'interviews: 12 teachers, 6 coordinators, 4 principals and 10 families',
+                      },
+                      { n: '8', l: 'schools visited, across different parts of the city' },
+                      {
+                        n: '~11 min',
+                        l: 'per class, per day, to enter grades and attendance in the old journal',
+                      },
+                      { n: '7 in 10', l: 'families interviewed went online only by phone' },
+                    ],
+                  },
                 },
+                { sep: 'Ideation' },
                 {
                   ph: 'design',
-                  t: 'One journey per profile, on a shared base',
-                  d: 'Teachers, coordinators, principals and families each got their own experience, with navigation and hierarchy tuned to what they need to do. These were not "views" of one system: they were independent journeys sharing infrastructure.',
-                  how: ['Multi-profile architecture', 'Journeys per profile'],
-                  out: "Nobody carries another profile's complexity.",
+                  t: 'Concept prototypes and new features',
+                  d: 'The modules were built at different times, but they followed the same process. Each one started with concept prototypes, developed alongside mapping the new features the Department wanted. That is where ideas came from such as one journey per profile on a shared base, instead of "views" of one system, and lesson plans as a space shared by grade and subject, replacing each teacher planning alone.',
+                  how: ['Concept prototypes', 'Feature mapping with the client'],
                   img: '04',
                 },
                 {
-                  ph: 'design',
-                  t: 'Lesson planning as a shared practice',
-                  d: 'Each teacher planned alone, with no view of what colleagues in the same grade or subject were doing. The module created a shared, structured space, organized by theme and level following Ministry of Education guidelines, without imposing artificial workflows.',
-                  how: ['Co-design with coordinators', 'Theme and level taxonomy'],
-                  out: 'An isolated process became a collaborative practice.',
-                },
-                {
                   ph: 'test',
-                  t: 'Enrollment tested until it worked unaided',
-                  d: 'The audience was guardians with low digital literacy, often on a phone. The flow went through several test rounds with real guardians, not proxies, using the least digitally familiar person as the approval bar: plain language, no jargon, clear visual progress between steps.',
-                  how: ['Test rounds with families', 'Language review'],
-                  out: 'Iterated until 95% completed enrollment without any help.',
+                  t: 'Nothing moves on until acceptance criteria are met',
+                  d: 'Every prototype was tested with real users, as well as with the people responsible for the project at the Department, and only moved to the next phase once it met its acceptance criteria. The criteria were numbers, not impressions: a teacher had to enter grades, attendance and activities for a class in under 2 minutes a day, and enrollment was tested with low digital literacy guardians until 95% completed it without any help. Once the wireframes were validated, the work moved to delivery.',
+                  how: [
+                    'Tests with real users',
+                    'Client validation',
+                    'Acceptance criteria per flow',
+                  ],
                 },
+                { sep: 'Delivery' },
                 {
                   ph: 'deliver',
-                  t: 'One design system for many modules',
-                  d: 'A design system shared across journals, lesson plans, portal, enrollment and SAAP, with variants documented and versioned before implementation. Every module was specified with all its states, including unstable connections, outdated data and missing permissions, because many schools have poor internet.',
-                  how: ['Design system', 'State and edge-case specs'],
-                  out: 'Consistency for people moving between modules, and lower handoff and maintenance costs.',
-                  img: '02',
+                  t: 'A new design system, guides and prototyping',
+                  d: 'With the wireframes approved, we built a new design system shared across journals, lesson plans, portal, enrollment and SAAP, with variants documented and versioned before implementation, usage guides for the team and high-fidelity prototypes. Every module was specified with all its states, including unstable connections, outdated data and missing permissions, because many schools have poor internet.',
+                  how: ['Design system', 'Usage guides', 'High-fidelity prototypes'],
+                  gal: ['02', '03', '05', '06'],
+                },
+                { sep: 'In production' },
+                {
+                  ph: 'test',
+                  t: 'Real tests in production',
+                  d: 'Once the modules were live, testing continued with real users, in the everyday use of schools and families. Monitoring in production showed where friction remained and fed adjustments in short cycles, without waiting for the next big release.',
+                  how: ['Production monitoring', 'Short adjustment cycles'],
                 },
               ],
             },
@@ -3673,97 +4099,100 @@
             pt: {
               sum: 'Redesenho da arquitetura e da acessibilidade do site do Sesc e do Senac, para que qualquer pessoa encontre e contrate um serviço sem pedir ajuda.',
               ctx: [
-                'Sesc e Senac atendem um público tão diverso quanto o Brasil: idosos em programas de turismo social, jovens atrás de curso profissionalizante, famílias procurando cultura e lazer. Para muita gente, o site é a porta de entrada para esses serviços.',
-                'O site estava organizado como a instituição se organiza por dentro, por departamentos. Quem chegava de fora precisava entender essa estrutura para achar o que queria, e muitos desistiam ou ligavam para a central.',
+                'Sesc e Senac levam cultura, lazer, saúde, turismo social e educação profissional a gente de todo o país. O público é tão diverso quanto o Brasil: a senhora de 70 anos no programa de turismo social, o jovem atrás do primeiro curso profissionalizante, a família procurando o que fazer no fim de semana. Para muita gente, o site é a porta de entrada para tudo isso.',
+                'Só que o site estava organizado como a instituição se organiza por dentro, por departamentos. Quem chegava de fora precisava entender essa estrutura para achar o que queria, e muitos desistiam ou ligavam para a central.',
+                'A aposta foi reorganizar tudo pelo que as pessoas querem fazer, com acessibilidade na base do sistema e não como camada no fim. O ganho esperado era que qualquer pessoa, inclusive quem tem pouca familiaridade com tecnologia, encontrasse e contratasse um serviço sozinha.',
               ],
               facts: [
                 { k: 'Cliente', v: 'Sesc e Senac' },
                 { k: 'Setor', v: 'Serviços sociais · educação profissional' },
-                { k: 'Entrega', v: 'Arquitetura da informação e componentes acessíveis do site' },
+                { k: 'Perfis', v: 'Idosos, jovens e famílias que buscam os serviços' },
                 { k: 'Meu papel', v: 'Estratégia de UX e pesquisa com usuários, pela Stefanini' },
-                { k: 'Padrão', v: 'WCAG 2.1 AA em todos os componentes' },
               ],
+              prob: 'Navegação espelhando o organograma, não o modelo mental de quem usa. Componentes sem padrão de acessibilidade, difíceis para idosos e para quem navega com leitor de tela ou teclado. Gente desistindo no meio do caminho ou recorrendo à central.',
+              goal: 'Um caminho único para cada tarefa, como se matricular num curso ou marcar uma atividade. WCAG 2.1 AA em todos os componentes. Uma pessoa de 70 anos marcando fisioterapia sem pedir ajuda.',
               steps: [
+                { sep: 'Discovery' },
                 {
                   ph: 'discover',
                   t: 'Perguntar como as pessoas pensam',
-                  d: 'Card sorting e tree testing com perfis muito diferentes entre si, de idosos em turismo social a jovens buscando curso. A pergunta não era "o que falta no site", e sim como cada pessoa agrupa e procura os serviços.',
-                  how: ['Card sorting', 'Tree testing'],
-                  out: 'A navegação refletia a estrutura interna da instituição, não o modelo mental de quem usa.',
+                  d: 'Card sorting e tree testing com perfis muito diferentes entre si, de idosos em turismo social a jovens buscando curso. A pergunta não era "o que falta no site", e sim como cada pessoa agrupa e procura os serviços. O achado: a navegação refletia a estrutura interna da instituição, não o modelo mental de quem usa.',
                   img: '01',
                 },
+                { sep: 'Ideação' },
                 {
                   ph: 'define',
                   t: 'Organizar por tarefa, não por departamento',
-                  d: 'A nova arquitetura parte do que as pessoas querem fazer, como se matricular num curso ou marcar uma atividade, e não de qual área é dona da informação.',
-                  how: ['Arquitetura da informação', 'Fluxos por tarefa'],
-                  out: 'Um caminho único para cada tarefa, independente de quem administra o conteúdo.',
+                  d: 'A nova arquitetura parte do que as pessoas querem fazer, como se matricular num curso ou marcar uma atividade, e não de qual área é dona da informação. Cada tarefa ganhou um caminho único, independente de quem administra o conteúdo.',
                   img: '02',
-                },
-                {
-                  ph: 'design',
-                  t: 'Acessível por estrutura',
-                  d: 'WCAG 2.1 AA em todos os componentes: contraste, hierarquia tipográfica, compatibilidade com leitor de tela e navegação por teclado. A meta prática era uma pessoa de 70 anos marcar fisioterapia sem pedir ajuda.',
-                  how: ['WCAG 2.1 AA', 'Biblioteca de componentes'],
-                  out: 'Acessibilidade como base do sistema, não como camada aplicada no fim.',
-                  img: '03',
                 },
                 {
                   ph: 'test',
                   t: 'Testar com quem mais precisa',
-                  d: 'Testes com idosos reais. Cada sessão virou um ajuste concreto, do tamanho da fonte ao aviso de erro no formulário e à ordem de leitura.',
-                  how: ['Testes com idosos'],
-                  out: 'Onde as pessoas travavam, o design mudava.',
+                  d: 'Cada proposta de arquitetura e de tela foi testada com idosos reais, e só avançava quando a tarefa era concluída sem ajuda. Cada sessão virou um ajuste concreto, do tamanho da fonte ao aviso de erro no formulário e à ordem de leitura.',
+                },
+                { sep: 'Delivery' },
+                {
+                  ph: 'deliver',
+                  t: 'Acessível por estrutura',
+                  d: 'Uma biblioteca de componentes com WCAG 2.1 AA em todos eles: contraste, hierarquia tipográfica, compatibilidade com leitor de tela e navegação por teclado. A acessibilidade virou a base do sistema, não uma camada aplicada no fim.',
+                  img: '03',
+                },
+                { sep: 'Produção' },
+                {
+                  ph: 'test',
+                  t: 'Resultado no uso real',
+                  d: 'Com o novo site no ar, as matrículas online em cursos cresceram 45% sem campanha de marketing, e 60% mais idosos passaram a concluir transações sozinhos. A central de atendimento ficou mensuravelmente mais leve.',
                 },
               ],
             },
             en: {
               sum: 'A redesign of the information architecture and accessibility of the Sesc and Senac website, so anyone can find and book a service without asking for help.',
               ctx: [
-                'Sesc and Senac serve an audience as diverse as Brazil: seniors in social tourism programs, young people looking for vocational courses, families looking for culture and leisure. For many of them, the website is the way into these services.',
-                'The site was organized the way the institution is organized inside, by department. People arriving from outside had to understand that structure to find what they wanted, and many gave up or called the help desk.',
+                'Sesc and Senac bring culture, leisure, health, social tourism and vocational education to people across Brazil. The audience is as diverse as the country: the 70-year-old woman in a social tourism program, the young person looking for a first vocational course, the family looking for something to do at the weekend. For many people, the website is the way into all of it.',
+                'But the site was organized the way the institution is organized inside, by department. People arriving from outside had to understand that structure to find what they wanted, and many gave up or called the help desk.',
+                'The bet was to reorganize everything around what people want to do, with accessibility as the base of the system rather than a layer at the end. The expected gain was for anyone, including people with little familiarity with technology, to find and book a service on their own.',
               ],
               facts: [
                 { k: 'Client', v: 'Sesc and Senac' },
                 { k: 'Sector', v: 'Social services · vocational education' },
-                {
-                  k: 'Delivery',
-                  v: 'Information architecture and accessible components for the site',
-                },
+                { k: 'Profiles', v: 'Seniors, young people and families looking for services' },
                 { k: 'My role', v: 'UX strategy and user research, through Stefanini' },
-                { k: 'Standard', v: 'WCAG 2.1 AA across all components' },
               ],
+              prob: 'Navigation mirrored the org chart, not the mental model of its users. Components with no accessibility standard, hard for seniors and for people using a screen reader or keyboard. People giving up halfway or turning to the help desk.',
+              goal: 'One path per task, like enrolling in a course or booking an activity. WCAG 2.1 AA across all components. A 70-year-old booking physiotherapy without asking for help.',
               steps: [
+                { sep: 'Discovery' },
                 {
                   ph: 'discover',
                   t: 'Ask how people think',
-                  d: 'Card sorting and tree testing with very different profiles, from seniors in social tourism to young people looking for courses. The question was not "what is missing on the site" but how each person groups and looks for services.',
-                  how: ['Card sorting', 'Tree testing'],
-                  out: "Navigation mirrored the institution's internal structure, not the mental model of its users.",
+                  d: 'Card sorting and tree testing with very different profiles, from seniors in social tourism to young people looking for courses. The question was not "what is missing on the site" but how each person groups and looks for services. The finding: navigation mirrored the institution\'s internal structure, not the mental model of its users.',
                   img: '01',
                 },
+                { sep: 'Ideation' },
                 {
                   ph: 'define',
                   t: 'Organize by task, not by department',
-                  d: 'The new architecture starts from what people want to do, like enrolling in a course or booking an activity, not from which area owns the information.',
-                  how: ['Information architecture', 'Task flows'],
-                  out: 'One path per task, regardless of who manages the content.',
+                  d: 'The new architecture starts from what people want to do, like enrolling in a course or booking an activity, not from which area owns the information. Each task got one path, regardless of who manages the content.',
                   img: '02',
-                },
-                {
-                  ph: 'design',
-                  t: 'Accessible by structure',
-                  d: 'WCAG 2.1 AA across all components: contrast, type hierarchy, screen reader support and keyboard navigation. The practical goal was for a 70-year-old to book physiotherapy without asking for help.',
-                  how: ['WCAG 2.1 AA', 'Component library'],
-                  out: 'Accessibility as the base of the system, not a layer added at the end.',
-                  img: '03',
                 },
                 {
                   ph: 'test',
                   t: 'Test with those who need it most',
-                  d: 'Tests with real senior users. Each session became a concrete fix, from font size to form error messages and reading order.',
-                  how: ['Tests with seniors'],
-                  out: 'Wherever people got stuck, the design changed.',
+                  d: 'Every architecture and screen proposal was tested with real seniors, and only moved on once the task was completed without help. Each session became a concrete fix, from font size to form error messages and reading order.',
+                },
+                { sep: 'Delivery' },
+                {
+                  ph: 'deliver',
+                  t: 'Accessible by structure',
+                  d: 'A component library with WCAG 2.1 AA across every component: contrast, type hierarchy, screen reader support and keyboard navigation. Accessibility became the base of the system, not a layer added at the end.',
+                  img: '03',
+                },
+                { sep: 'In production' },
+                {
+                  ph: 'test',
+                  t: 'Results in real use',
+                  d: 'With the new site live, online course enrollments grew 45% with no marketing campaign, and 60% more seniors started completing transactions on their own. The help desk became measurably lighter.',
                 },
               ],
             },
@@ -3777,120 +4206,108 @@
             pt: {
               sum: 'Uma biblioteca de materiais pedagógicos para professores da educação básica, desenhada para que eles encontrem, confiem e levem o conteúdo para a sala.',
               ctx: [
-                'O Instituto Ayrton Senna atua em contextos educacionais muito diferentes pelo Brasil, e produz materiais para apoiar professores e coordenadores. A biblioteca digital seria o lugar para esse conteúdo chegar a quem planeja as aulas.',
-                'O público tem pouco tempo e muita responsabilidade sobre o que leva aos alunos. Por isso a pergunta do projeto não era só como organizar o acervo, mas como fazer o professor confiar no que encontra.',
+                'O Instituto Ayrton Senna é uma organização sem fins lucrativos que trabalha pela qualidade da educação pública brasileira, em parceria com redes de ensino de todo o país. Parte desse trabalho é produzir materiais para apoiar professores e coordenadores, gente que carrega nas costas o aprendizado de turmas inteiras.',
+                'O problema não era falta de conteúdo. Professores têm pouco tempo e muita responsabilidade sobre o que levam aos alunos, e quando não sabiam se um material era validado, atual e adequado para a turma, desistiam da busca.',
+                'A aposta foi uma biblioteca digital que tratasse a confiança como função do produto, não só como marca. O ganho esperado era que um professor, de qualquer canto do país, achasse em segundos um material em que pudesse confiar e levasse para a sala no dia seguinte.',
               ],
               facts: [
                 { k: 'Cliente', v: 'Instituto Ayrton Senna' },
                 { k: 'Setor', v: 'Educação · terceiro setor' },
-                { k: 'Entrega', v: 'Plataforma de biblioteca digital para professores' },
+                { k: 'Perfis', v: 'Professores e coordenadores da educação básica' },
                 { k: 'Meu papel', v: 'Estratégia de UX e pesquisa com usuários, pela Stefanini' },
-                { k: 'Alcance', v: 'Professores de todos os estados do Brasil' },
               ],
+              prob: 'Buscas abandonadas porque o professor não sabia se o material era confiável e atual. Contextos muito diferentes entre as regiões do país. E pressão para incluir fóruns e coautoria antes de a busca estar resolvida.',
+              goal: 'Chegar ao material certo em menos de 30 segundos. Sinais claros de curadoria em cada conteúdo. Uma plataforma em que cada volta exige menos esforço que a anterior.',
               steps: [
+                { sep: 'Discovery' },
                 {
                   ph: 'discover',
                   t: 'Ouvir o país, não uma região',
-                  d: 'Entrevistas com professores e coordenadores de várias regiões, com recorte geográfico intencional, porque o Instituto atua em contextos muito distintos. O foco era o comportamento real de buscar, avaliar e usar material didático, não preferências declaradas.',
-                  how: ['Entrevistas em várias regiões'],
-                  out: 'O gargalo não era falta de conteúdo. Era não saber se o material encontrado era confiável e atual. As buscas eram abandonadas por isso.',
+                  d: 'Entrevistas com professores e coordenadores de várias regiões, com recorte geográfico intencional, porque o Instituto atua em contextos muito distintos. O foco era o comportamento real de buscar, avaliar e usar material didático, não preferências declaradas. O achado: o gargalo não era falta de conteúdo, e sim não saber se o material encontrado era confiável e atual.',
                   img: '01',
                 },
+                { sep: 'Ideação' },
                 {
                   ph: 'define',
                   t: 'Confiança como função, não como marca',
-                  d: 'Antes de arquitetura e visual, era preciso desenhar um sistema de curadoria perceptível: sinais claros, rápidos e confiáveis de que o conteúdo foi validado, está atual e serve para aquele contexto.',
-                  how: ['Princípios de curadoria'],
-                  out: 'Confiança entrou como requisito funcional do produto.',
+                  d: 'Antes de arquitetura e visual, o produto precisava de um sistema de curadoria perceptível: sinais claros, rápidos e confiáveis de que o conteúdo foi validado, está atual e serve para aquele contexto. A confiança entrou como requisito funcional.',
                 },
                 {
                   ph: 'design',
                   t: 'Chegar ao material em menos de 30 segundos',
-                  d: 'Filtros dinâmicos por área de conhecimento, etapa de ensino e formato. A meta de 30 segundos saiu dos dados de tempo das entrevistas e foi checada em todas as rodadas de teste; fluxo que não cumpria voltava para revisão.',
-                  how: ['Filtros por área, etapa e formato', 'Benchmark de tempo'],
-                  out: 'Um critério verificável no lugar de "tem que ser fácil".',
+                  d: 'Filtros dinâmicos por área de conhecimento, etapa de ensino e formato. A meta de 30 segundos saiu dos dados de tempo das entrevistas e virou critério de aceite: fluxo que não cumpria nos testes voltava para revisão.',
                   img: '02',
-                },
-                {
-                  ph: 'design',
-                  t: 'Cada volta exige menos esforço',
-                  d: 'Perfis com histórico de acesso e recomendações automáticas para reduzir a busca em sessões recorrentes, e ferramentas de compartilhamento entre professores dentro da própria plataforma.',
-                  how: ['Perfis e histórico', 'Recomendações', 'Compartilhamento'],
-                  out: 'O retorno do usuário virou um ciclo de valor crescente.',
                 },
                 {
                   ph: 'test',
                   t: 'Segurar o escopo com dados',
-                  d: 'Surgiu pressão para incluir fóruns e espaços de coautoria já na primeira versão. Os testes mostraram que camadas sociais antes de a busca estar resolvida aumentavam o abandono em 34%: quem chegava para achar um material via a plataforma como mais uma rede social.',
-                  how: ['Testes de usabilidade', 'Comparação de abandono'],
-                  out: 'Fóruns e coautoria ficaram para depois.',
+                  d: 'Surgiu pressão para incluir fóruns e espaços de coautoria já na primeira versão. Os testes mostraram que camadas sociais antes de a busca estar resolvida aumentavam o abandono em 34%. Com esses dados na mesa, os stakeholders passaram a ver o corte como escolha estratégica, e fóruns e coautoria ficaram para depois.',
                 },
+                { sep: 'Delivery' },
                 {
-                  ph: 'align',
-                  t: 'Transformar o corte em escolha',
-                  d: 'Os dados de abandono foram apresentados aos stakeholders. A simplificação deixou de parecer recuo tático e virou uma escolha estratégica documentada.',
-                  how: ['Apresentação de evidências'],
-                  out: 'O MVP saiu menor que o escopo original e foi melhor recebido justamente por isso.',
+                  ph: 'deliver',
+                  t: 'Cada volta exige menos esforço',
+                  d: 'Perfis com histórico de acesso e recomendações automáticas para reduzir a busca em sessões recorrentes, e ferramentas de compartilhamento entre professores dentro da própria plataforma. O retorno do usuário virou um ciclo de valor crescente.',
+                },
+                { sep: 'Produção' },
+                {
+                  ph: 'test',
+                  t: 'Uso real em todo o país',
+                  d: 'No ar, a biblioteca passou a ser usada por professores de todos os estados, com retorno orgânico, sem campanha nem notificação. O tempo de sessão mostra leitura de verdade, não clique rápido, e o conteúdo chegou a regiões onde o Instituto não atua presencialmente. O MVP saiu menor que o escopo original e foi melhor recebido justamente por isso.',
                 },
               ],
             },
             en: {
               sum: 'A library of teaching materials for school teachers, designed so they can find it, trust it and take it into the classroom.',
               ctx: [
-                'The Ayrton Senna Institute works in very different educational contexts across Brazil and produces materials to support teachers and coordinators. The digital library would be where that content reaches the people who plan classes.',
-                "The audience has little time and a lot of responsibility for what they bring to students. So the project's question was not only how to organize the collection, but how to make teachers trust what they find.",
+                'The Ayrton Senna Institute is a non-profit organization working for the quality of Brazilian public education, in partnership with school networks across the country. Part of that work is producing materials to support teachers and coordinators, people who carry the learning of whole classes on their shoulders.',
+                'The problem was not a lack of content. Teachers have little time and a lot of responsibility for what they bring to students, and when they could not tell whether a material was validated, current and right for their class, they gave up searching.',
+                'The bet was a digital library that treated trust as a product function, not just a brand. The expected gain was for a teacher anywhere in the country to find, in seconds, material they could trust and take it to class the next day.',
               ],
               facts: [
                 { k: 'Client', v: 'Ayrton Senna Institute' },
                 { k: 'Sector', v: 'Education · non-profit' },
-                { k: 'Delivery', v: 'Digital library platform for teachers' },
+                { k: 'Profiles', v: 'School teachers and coordinators' },
                 { k: 'My role', v: 'UX strategy and user research, through Stefanini' },
-                { k: 'Reach', v: 'Teachers in every Brazilian state' },
               ],
+              prob: "Searches abandoned because teachers could not tell whether material was reliable and current. Very different contexts across the country's regions. And pressure to add forums and co-authoring before search was solved.",
+              goal: 'Reach the right material in under 30 seconds. Clear curation signals on every piece of content. A platform where every return takes less effort than the last.',
               steps: [
+                { sep: 'Discovery' },
                 {
                   ph: 'discover',
                   t: 'Listen to the country, not one region',
-                  d: 'Interviews with teachers and coordinators from several regions, chosen on purpose because the Institute works in very different contexts. The focus was real behavior in searching for, assessing and using teaching material, not stated preferences.',
-                  how: ['Interviews across regions'],
-                  out: 'The bottleneck was not missing content. It was not knowing whether what they found was reliable and current. Searches were abandoned for that reason.',
+                  d: 'Interviews with teachers and coordinators from several regions, chosen on purpose because the Institute works in very different contexts. The focus was real behavior in searching for, assessing and using teaching material, not stated preferences. The finding: the bottleneck was not missing content, but not knowing whether what they found was reliable and current.',
                   img: '01',
                 },
+                { sep: 'Ideation' },
                 {
                   ph: 'define',
                   t: 'Trust as a function, not a brand',
-                  d: 'Before architecture and visuals, the product needed a perceptible curation system: clear, fast and reliable signals that the content was validated, current and fit for the context.',
-                  how: ['Curation principles'],
-                  out: 'Trust became a functional requirement of the product.',
+                  d: 'Before architecture and visuals, the product needed a perceptible curation system: clear, fast and reliable signals that the content was validated, current and fit for the context. Trust became a functional requirement.',
                 },
                 {
                   ph: 'design',
                   t: 'Reach the material in under 30 seconds',
-                  d: 'Dynamic filters by subject, school level and format. The 30-second target came from interview time data and was checked in every test round; flows that missed it went back for review.',
-                  how: ['Filters by subject, level and format', 'Time benchmark'],
-                  out: 'A verifiable criterion instead of "it should be easy".',
+                  d: 'Dynamic filters by subject, school level and format. The 30-second target came from interview time data and became an acceptance criterion: flows that missed it in testing went back for review.',
                   img: '02',
-                },
-                {
-                  ph: 'design',
-                  t: 'Every return takes less effort',
-                  d: 'Profiles with access history and automatic recommendations to cut search effort in recurring sessions, plus sharing tools between teachers inside the platform.',
-                  how: ['Profiles and history', 'Recommendations', 'Sharing'],
-                  out: 'Coming back turned into a loop of growing value.',
                 },
                 {
                   ph: 'test',
                   t: 'Hold the scope with data',
-                  d: 'There was pressure to include forums and co-authoring spaces in the first version. Tests showed that social layers before search was solved raised abandonment by 34%: people arriving to find material read the platform as yet another social network.',
-                  how: ['Usability testing', 'Abandonment comparison'],
-                  out: 'Forums and co-authoring were postponed.',
+                  d: 'There was pressure to include forums and co-authoring spaces in the first version. Tests showed that social layers before search was solved raised abandonment by 34%. With that data on the table, stakeholders came to see the cut as a strategic choice, and forums and co-authoring were postponed.',
                 },
+                { sep: 'Delivery' },
                 {
-                  ph: 'align',
-                  t: 'Turn the cut into a choice',
-                  d: 'The abandonment data was presented to stakeholders. Simplifying stopped looking like a tactical retreat and became a documented strategic choice.',
-                  how: ['Evidence presentation'],
-                  out: 'The MVP shipped smaller than the original scope and was better received precisely because of it.',
+                  ph: 'deliver',
+                  t: 'Every return takes less effort',
+                  d: 'Profiles with access history and automatic recommendations to cut search effort in recurring sessions, plus sharing tools between teachers inside the platform. Coming back turned into a loop of growing value.',
+                },
+                { sep: 'In production' },
+                {
+                  ph: 'test',
+                  t: 'Real use across the country',
+                  d: 'Once live, the library was used by teachers in every Brazilian state, with organic return and no campaign or notification. Session times show real reading, not quick clicks, and the content reached regions where the Institute does not work in person. The MVP shipped smaller than the original scope and was better received precisely because of it.',
                 },
               ],
             },
@@ -3901,120 +4318,120 @@
             pt: {
               sum: 'Aplicativo de saúde para colaboradores de um hospital acompanharem e usarem seus benefícios de forma preventiva: agendamentos, exames e alertas.',
               ctx: [
-                'O hospital oferecia benefícios de saúde aos próprios colaboradores, e as ferramentas para usá-los já existiam. Mesmo assim, quase ninguém usava, e o setor de benefícios recebia dúvidas o tempo todo.',
-                'O público vai do médico ao colaborador da linha operacional, que abre o celular no intervalo do turno. O projeto precisava entender por que os benefícios não eram usados antes de propor qualquer funcionalidade, e o motivo financeiro de fundo era claro: prevenção custa menos que tratamento tardio.',
+                'Um hospital cuida da saúde de todo mundo que passa pela porta. Mas quem cuida da saúde de quem trabalha nele? Este hospital oferecia benefícios de saúde aos próprios colaboradores, do médico ao profissional da linha operacional que só consegue abrir o celular no intervalo do turno.',
+                'As ferramentas para usar esses benefícios já existiam, e mesmo assim quase ninguém usava. O setor de benefícios recebia dúvidas o tempo todo, e as pessoas não sabiam a que tinham direito, nem como acessar.',
+                'A aposta foi um app que avisa e orienta, em vez de esperar o colaborador pedir. O ganho esperado era duplo: gente cuidando da saúde antes de adoecer, e menos custo para o hospital, porque prevenção custa menos que tratamento tardio.',
               ],
               facts: [
                 { k: 'Cliente', v: 'Hospital · benefícios de saúde dos colaboradores' },
                 { k: 'Setor', v: 'Saúde corporativa' },
-                { k: 'Entrega', v: 'App com agendamento, histórico e alertas preventivos' },
-                { k: 'Métodos', v: 'Lean Inception, testes remotos, design system próprio' },
+                { k: 'Perfis', v: 'Colaboradores do hospital, da operação aos médicos' },
+                { k: 'Meu papel', v: 'Estratégia de UX e pesquisa com usuários, pela Stefanini' },
               ],
+              prob: 'Benefícios que existiam no papel e não no dia a dia: os colaboradores não sabiam a que tinham direito, nem como acessar. Histórico de exames dependente de sistemas legados. E pouco tempo de atenção, no intervalo de um turno.',
+              goal: 'Criar dois comportamentos: autoagendamento e acompanhamento preventivo. Histórico de exames completo e em tempo real. Notificações úteis, sem virar incômodo.',
               steps: [
+                { sep: 'Discovery' },
                 {
                   ph: 'discover',
                   t: 'Quem desenha o benefício e quem usa, juntos',
                   d: 'Lean Inception com cerca de 15 stakeholders: médicos, RH, TI, financeiro e colaboradores da operação. Colocar a operação na mesma sala foi deliberado, porque em saúde corporativa a distância entre quem desenha a política e quem precisa usá-la costuma ser a causa do fracasso.',
-                  how: ['Lean Inception'],
-                  out: 'Visão compartilhada do problema entre áreas que raramente decidiam juntas.',
                   img: '01',
                 },
                 {
                   ph: 'discover',
                   t: 'Perguntar o que acontece, não o que querem',
-                  d: 'Em vez de "o que você quer no sistema", as sessões investigaram comportamentos reais de acesso ao benefício, pontos de abandono e crenças sobre o que estava ou não disponível.',
-                  how: ['Sessões de comportamento', 'Mapa de abandono'],
-                  out: 'Os colaboradores não eram negligentes com a saúde. Só não sabiam a que tinham direito, nem como acessar.',
+                  d: 'Em vez de "o que você quer no sistema", as sessões investigaram comportamentos reais de acesso ao benefício, pontos de abandono e crenças sobre o que estava ou não disponível. O achado: os colaboradores não eram negligentes com a saúde. Só não sabiam a que tinham direito, nem como acessar.',
                 },
+                { sep: 'Ideação' },
                 {
                   ph: 'define',
                   t: 'Proativo, não reativo',
-                  d: 'O achado virou a diretriz central do produto: avisar e orientar, em vez de só responder quando alguém pede. A arquitetura foi montada em torno de dois comportamentos a criar: autoagendamento e acompanhamento preventivo.',
-                  how: ['Diretrizes de produto', 'Arquitetura da informação'],
-                  out: 'Navegação, hierarquia e notificações desenhadas para gerar esses dois comportamentos.',
+                  d: 'O achado virou a diretriz central do produto: avisar e orientar, em vez de só responder quando alguém pede. Navegação, hierarquia e notificações foram desenhadas em torno de dois comportamentos a criar: autoagendamento e acompanhamento preventivo.',
                   img: '03',
                 },
                 {
                   ph: 'define',
                   t: 'Integração como requisito de experiência',
-                  d: 'A integração com os sistemas legados foi tratada como parte da experiência, não detalhe técnico: todo exame feito precisava aparecer no histórico em tempo real, sem intervenção manual.',
-                  how: ['Requisitos com TI'],
-                  out: 'Um histórico incompleto destruiria a confiança, que em saúde é o ativo mais difícil de recuperar.',
+                  d: 'A integração com os sistemas legados foi tratada como parte da experiência, não detalhe técnico: todo exame feito precisava aparecer no histórico em tempo real, sem intervenção manual. Um histórico incompleto destruiria a confiança, o ativo mais difícil de recuperar em saúde.',
                 },
                 {
                   ph: 'test',
                   t: 'Calibrar notificações com dados',
                   d: 'O limite entre útil e invasivo é estreito: notificação demais leva ao bloqueio, de menos recria o problema original. Testamos quatro latências e três formatos até chegar ao modelo com mais abertura e sem gerar opt-out.',
-                  how: ['Testes de latência e formato'],
-                  out: 'Uma regra de notificação baseada em comportamento, não em preferência de produto.',
                 },
+                { sep: 'Delivery' },
+                {
+                  ph: 'deliver',
+                  t: 'Um design system com a cara do hospital',
+                  d: 'Testes remotos ao longo das sprints confirmaram a hipótese que levou a um design system próprio: a familiaridade visual com a marca do hospital aumentava a disposição dos colaboradores a usar o app. O design system deixou de ser só consistência e virou alavanca de engajamento.',
+                  img: '02',
+                },
+                { sep: 'Produção' },
                 {
                   ph: 'test',
-                  t: 'A identidade do hospital como confiança',
-                  d: 'Testes remotos ao longo das sprints confirmaram a hipótese que levou ao design system próprio: a familiaridade visual com a marca do hospital aumentava a disposição dos colaboradores a usar o app.',
-                  how: ['Testes remotos'],
-                  out: 'O design system deixou de ser só consistência e virou alavanca de engajamento.',
-                  img: '02',
+                  t: 'Uso que cresceu sozinho',
+                  d: 'Com o app no ar, os agendamentos preventivos cresceram pelo próprio app, sem nenhuma ação ativa do RH, e as dúvidas no setor de benefícios caíram. O retorno dos colaboradores convergiu numa percepção comum: o benefício finalmente fez sentido.',
                 },
               ],
             },
             en: {
               sum: "A health app for a hospital's employees to follow and use their benefits preventively: appointments, exams and alerts.",
               ctx: [
-                'The hospital offered health benefits to its own employees, and the tools to use them already existed. Even so, almost nobody used them, and the benefits desk kept getting questions.',
-                'The audience ranges from doctors to frontline staff who open their phones during a shift break. The project had to understand why benefits went unused before proposing any feature, and the underlying financial reason was clear: prevention costs less than late treatment.',
+                'A hospital looks after the health of everyone who walks through its doors. But who looks after the health of the people who work there? This hospital offered health benefits to its own employees, from doctors to frontline staff who can only open their phones during a shift break.',
+                'The tools to use those benefits already existed, and still almost nobody used them. The benefits desk kept getting questions, and people did not know what they were entitled to, or how to get it.',
+                'The bet was an app that notifies and guides, instead of waiting for employees to ask. The expected gain was twofold: people looking after their health before getting sick, and lower costs for the hospital, because prevention costs less than late treatment.',
               ],
               facts: [
                 { k: 'Client', v: 'Hospital · employee health benefits' },
                 { k: 'Sector', v: 'Corporate health' },
-                { k: 'Delivery', v: 'App with scheduling, history and preventive alerts' },
-                { k: 'Methods', v: 'Lean Inception, remote testing, dedicated design system' },
+                { k: 'Profiles', v: 'Hospital employees, from frontline staff to doctors' },
+                { k: 'My role', v: 'UX strategy and user research, through Stefanini' },
               ],
+              prob: 'Benefits that existed on paper but not in daily life: employees did not know what they were entitled to, or how to get it. Exam history depended on legacy systems. And little attention to spare, during a shift break.',
+              goal: 'Create two behaviors: self-scheduling and preventive follow-up. A complete, real-time exam history. Useful notifications that never become a nuisance.',
               steps: [
+                { sep: 'Discovery' },
                 {
                   ph: 'discover',
                   t: 'Those who design the benefit and those who use it, together',
                   d: 'A Lean Inception with about 15 stakeholders: doctors, HR, IT, finance and frontline employees. Bringing frontline staff into the room was deliberate, because in corporate health the gap between who designs the policy and who has to use it is often why it fails.',
-                  how: ['Lean Inception'],
-                  out: 'A shared view of the problem across areas that rarely decided together.',
                   img: '01',
                 },
                 {
                   ph: 'discover',
                   t: 'Ask what happens, not what people want',
-                  d: 'Instead of "what do you want in the system", sessions looked at real behavior in accessing benefits, drop-off points and beliefs about what was or was not available.',
-                  how: ['Behavior sessions', 'Drop-off map'],
-                  out: 'Employees were not careless about their health. They simply did not know what they were entitled to, or how to get it.',
+                  d: 'Instead of "what do you want in the system", sessions looked at real behavior in accessing benefits, drop-off points and beliefs about what was or was not available. The finding: employees were not careless about their health. They simply did not know what they were entitled to, or how to get it.',
                 },
+                { sep: 'Ideation' },
                 {
                   ph: 'define',
                   t: 'Proactive, not reactive',
-                  d: "The finding became the product's core principle: notify and guide, instead of only answering when asked. The architecture was built around two behaviors to create: self-scheduling and preventive follow-up.",
-                  how: ['Product principles', 'Information architecture'],
-                  out: 'Navigation, hierarchy and notifications designed to create those two behaviors.',
+                  d: "The finding became the product's core principle: notify and guide, instead of only answering when asked. Navigation, hierarchy and notifications were designed around two behaviors to create: self-scheduling and preventive follow-up.",
                   img: '03',
                 },
                 {
                   ph: 'define',
                   t: 'Integration as an experience requirement',
-                  d: 'Integration with legacy systems was treated as part of the experience, not a technical detail: every exam had to appear in the history in real time, with no manual step.',
-                  how: ['Requirements with IT'],
-                  out: 'An incomplete history would destroy trust, the hardest asset to win back in health.',
+                  d: 'Integration with legacy systems was treated as part of the experience, not a technical detail: every exam had to appear in the history in real time, with no manual step. An incomplete history would destroy trust, the hardest asset to win back in health.',
                 },
                 {
                   ph: 'test',
                   t: 'Calibrate notifications with data',
                   d: 'The line between useful and intrusive is thin: too many notifications get blocked, too few recreate the original problem. We tested four latencies and three formats until we reached the model with the most opens and no opt-outs.',
-                  how: ['Latency and format tests'],
-                  out: 'A notification rule based on behavior, not product preference.',
                 },
+                { sep: 'Delivery' },
+                {
+                  ph: 'deliver',
+                  t: 'A design system that looks like the hospital',
+                  d: "Remote tests throughout the sprints confirmed the hypothesis behind a dedicated design system: visual familiarity with the hospital's brand made employees more willing to use the app. The design system stopped being just about consistency and became an engagement lever.",
+                  img: '02',
+                },
+                { sep: 'In production' },
                 {
                   ph: 'test',
-                  t: "The hospital's identity as trust",
-                  d: "Remote tests throughout the sprints confirmed the hypothesis behind the dedicated design system: visual familiarity with the hospital's brand made employees more willing to use the app.",
-                  how: ['Remote testing'],
-                  out: 'The design system stopped being just about consistency and became an engagement lever.',
-                  img: '02',
+                  t: 'Use that grew on its own',
+                  d: 'Once the app was live, preventive appointments grew through the app itself, with no active HR push, and questions to the benefits desk dropped. Employee feedback converged on one shared feeling: the benefit finally made sense.',
                 },
               ],
             },
@@ -4024,7 +4441,7 @@
         const PROJ = [
           {
             id: 'memor-io',
-            shot: 'phone',
+            shot: 'full',
             name: 'memor.io',
             cat: 'apps',
             art: 'cal',
@@ -4048,7 +4465,7 @@
           },
           {
             id: 'letters',
-            shot: 'phone',
+            shot: 'full',
             name: 'Letters',
             cat: 'apps',
             art: 'feed',
@@ -4072,7 +4489,7 @@
           },
           {
             id: 'books-io',
-            shot: 'phone',
+            shot: 'full',
             name: 'Books.io',
             cat: 'apps',
             art: 'book',
@@ -4142,6 +4559,7 @@
           },
           {
             id: 'financ-io',
+            shot: 'full',
             name: 'financ.io',
             cat: 'apps',
             art: 'bars',
@@ -4160,54 +4578,6 @@
                 'A local database fed by open finance, synced automatically.',
                 'Web and Android apps showing the day, statements and cards.',
                 'An analysis layer Claude reads to follow the present and future situation.',
-              ],
-            },
-          },
-          {
-            id: 'musichive',
-            shot: 'phone',
-            name: 'musichive',
-            cat: 'musica',
-            art: 'staff',
-            tags: ['Android', 'Capacitor', 'MIDI', 'local-first'],
-            pt: {
-              one: 'Currículo pessoal de piano e violão em que a prática só conta com vídeo e validação automática.',
-              does: [
-                'Cada prática é gravada no app e validada contra a partitura MIDI, com aprovação a partir de 80%.',
-                'Um orçamento semanal de tempo dividido em percentual entre os instrumentos, com lições de cerca de 60 minutos.',
-                'Teoria como disciplina própria, que aparece dentro das lições dos instrumentos.',
-              ],
-            },
-            en: {
-              one: 'A personal piano and guitar curriculum where practice only counts with video and automatic validation.',
-              does: [
-                'Each practice is recorded in the app and checked against the MIDI score, passing at 80%.',
-                'One weekly time budget split by percentage across instruments, with lessons of about 60 minutes.',
-                'Theory as its own subject, woven into the instrument lessons.',
-              ],
-            },
-          },
-          {
-            id: 'repertor-io',
-            shot: 'web',
-            name: 'Repertor.io',
-            cat: 'musica',
-            art: 'chord',
-            tags: ['Web', 'Python', 'local'],
-            pt: {
-              one: 'Biblioteca pessoal de cifras das músicas que toco, escrevo ou estou aprendendo.',
-              does: [
-                'Diagramas, troca de tom, capotraste e rolagem automática.',
-                'O caminho inverso: montar o acorde no braço e o app diz o nome.',
-                'Nasceu de uma engenharia reversa do Cifra Club, sem copiar o site.',
-              ],
-            },
-            en: {
-              one: 'A personal chord-sheet library for songs I play, write or am learning.',
-              does: [
-                'Chord diagrams, transposition, capo and auto-scroll.',
-                'The reverse path: build the chord on the fretboard and the app names it.',
-                'Started from reverse-engineering Cifra Club, without copying the site.',
               ],
             },
           },
@@ -4235,53 +4605,10 @@
               ],
             },
           },
-          {
-            id: 'about-a-lot-of-things',
-            shot: 'web',
-            name: 'About a lot of things',
-            cat: 'aprender',
-            art: 'film',
-            tags: ['YouTube', 'Shorts', 'Reels', 'TikTok'],
-            pt: {
-              one: 'Canal de vídeos sobre a história por trás do design.',
-              does: [
-                'Design industrial, interfaces, produtos, carros, tipografia, arquitetura, cinema e animação, com contexto histórico e impacto cultural.',
-                'YouTube como base, com cortes para Shorts, Reels e TikTok.',
-                'Painel próprio com pauta de 120 assuntos, mural de referências e roteiros em linha do tempo.',
-              ],
-            },
-            en: {
-              one: 'A video channel about the stories behind design.',
-              does: [
-                'Industrial design, interfaces, products, cars, typography, architecture, film and animation, with historical context and cultural impact.',
-                'YouTube first, with cuts for Shorts, Reels and TikTok.',
-                'Its own dashboard with a 120-topic slate, a reference wall and timeline scripts.',
-              ],
-            },
-          },
-          {
-            id: 'painel-projeto',
-            shot: 'web',
-            name: 'painel-projeto',
-            cat: 'ferramentas',
-            art: 'panel',
-            tags: ['Python', 'HTML', 'JSON'],
-            pt: {
-              one: 'Kit que gera a página inicial, as personas, as jornadas e o backlog de cada projeto.',
-              does: [
-                'Um padrão único para todos os projetos, com as cores e a fonte de cada um.',
-                'As páginas são geradas a partir de dados em JSON, então o conteúdo fica separado do visual.',
-              ],
-            },
-            en: {
-              one: "A kit that generates each project's home page, personas, journeys and backlog.",
-              does: [
-                "One shared standard for every project, with each project's own colors and type.",
-                'Pages are generated from JSON data, keeping content separate from presentation.',
-              ],
-            },
-          },
         ];
+
+        /* Fotos da Gallery do Vault: {src:'images/gallery/arquivo.webp', alt:{pt,en}, cap:{pt,en}} */
+        const GALLERY = [];
 
         /* Textos do blog: acrescente objetos aqui. body = parágrafos. */
         const POSTS = [];
@@ -4525,9 +4852,10 @@
               n: 'Polícia Federal',
               pt: 'Setor público · sob NDA',
               en: 'Public sector · under NDA',
-              href: 'nda',
+              href: 'cases',
             },
-            { n: 'SERPRO', pt: 'Setor público', en: 'Public sector' },
+            { n: 'Petrobras', pt: 'Energia', en: 'Energy' },
+            { n: 'Gov.br', pt: 'Setor público', en: 'Public sector' },
             {
               n: 'Sesc',
               pt: 'Serviços e acessibilidade',
@@ -4558,8 +4886,7 @@
             { n: 'Stefanini Group', pt: '2022 – hoje', en: '2022 – present', href: 'stefanini' },
             { n: 'Fasters', pt: '2021 – 2022', en: '2021 – 2022' },
             { n: 'SysCoin Space', pt: '2021 – 2022', en: '2021 – 2022' },
-            { n: 'Admin21', pt: '2017 – 2021', en: '2017 – 2021' },
-            { n: 'Instituto Millenium', pt: '2015 – 2017', en: '2015 – 2017' },
+            { n: 'Mundo Verde', pt: 'Finanças e marketing', en: 'Finance and marketing' },
           ],
         };
 
@@ -4670,6 +4997,62 @@
           }
         }
 
+        /* Diagrama de sistemas (SVG) e quadros de módulos, usados nos passos do case */
+        function sysMap(m) {
+          const W = 210,
+            H = 64,
+            slots = [
+              [20, 20],
+              [530, 20],
+              [20, 356],
+              [275, 356],
+              [530, 356],
+            ];
+          const ends = [
+            [
+              [125, 84],
+              [300, 178],
+            ],
+            [
+              [635, 84],
+              [460, 178],
+            ],
+            [
+              [125, 356],
+              [300, 262],
+            ],
+            [
+              [380, 356],
+              [380, 262],
+            ],
+            [
+              [635, 356],
+              [460, 262],
+            ],
+          ];
+          const box = (x, y, w, h, a, b, base) =>
+            `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" class="${base ? 'sm-base' : 'sm-box'}"/><text x="${x + w / 2}" y="${y + h / 2 - 4}" class="sm-t">${esc(a)}</text><text x="${x + w / 2}" y="${y + h / 2 + 16}" class="sm-s">${esc(b)}</text></g>`;
+          const edges = m.nodes
+            .map((n, i) => {
+              const [[x1, y1], [x2, y2]] = ends[i],
+                dir = n[3];
+              const ms = dir === 'out' || dir === 'both' ? ' marker-start="url(#sm-a)"' : '',
+                me = dir === 'in' || dir === 'both' ? ' marker-end="url(#sm-a)"' : '';
+              const lx = (x1 + x2) / 2,
+                ly = (y1 + y2) / 2 + 4;
+              return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="sm-l"${ms}${me}/><text x="${lx}" y="${ly}" class="sm-e">${esc(n[2])}</text>`;
+            })
+            .join('');
+          return `<figure class="sysmap rv"><div class="sm-scroll"><svg viewBox="0 0 760 440" role="img" aria-label="${esc(m.cap)}: ${esc(m.nodes.map((n) => n[0]).join(', '))}">
+  <defs><marker id="sm-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+  ${edges}${box(235, 178, 290, 84, m.base[0], m.base[1], true)}${m.nodes.map((n, i) => box(slots[i][0], slots[i][1], W, H, n[0], n[1])).join('')}</svg></div><figcaption>${esc(m.cap)}</figcaption></figure>`;
+        }
+        function modGrid(mods, lb, cls = '') {
+          return `<div class="mods ${cls}">${mods.map((m) => `<div class="mod"><h4>${esc(m.n)}</h4><dl><div><dt>${esc(lb[0])}</dt><dd>${esc(m.f)}</dd></div><div><dt>${esc(lb[1])}</dt><dd>${esc(m.u)}</dd></div><div><dt>${esc(lb[2])}</dt><dd>${esc(m.p)}</dd></div></dl></div>`).join('')}</div>`;
+        }
+        function statGrid(st) {
+          return `<div class="dstats">${st.items.map((x) => `<div class="dstat"><b>${esc(x.n)}</b><span>${esc(x.l)}</span></div>`).join('')}</div>${st.note ? `<p class="dnote">${esc(st.note)}</p>` : ''}`;
+        }
         function renderCase(i) {
           const c = CASES[i],
             x = CX[c.id],
@@ -4695,11 +5078,11 @@
   <section class="chap"><div class="wrap intro">
     <div>${label(t.storyIntro)}${d.ctx.map((p, k) => `<p class="${k ? 'body' : 'lead'}">${esc(p)}</p>`).join('')}</div>
     <dl class="facts">${d.facts.map((f) => `<div><dt>${esc(f.k)}</dt><dd>${esc(f.v)}</dd></div>`).join('')}</dl></div></section>
-  <section class="chap"><div class="wrap">${label(t.storyPT)}<p class="big-p hook">${esc(d.hook)}</p>
-    <div class="two pt-cols"><div><h3 class="sub">${esc(t.storyPeople)}</h3><p class="body">${esc(d.people)}</p></div>
-    <div><h3 class="sub">${esc(t.storyTension)}</h3><p class="body">${esc(d.tension)}</p></div></div></div></section>
+  <section class="chap"><div class="wrap">${label(d.prob ? t.storyPG : t.storyPT)}<p class="big-p hook">${esc(d.hook)}</p>
+    <div class="two pt-cols"><div><h3 class="sub">${esc(d.prob ? t.storyProb : t.storyPeople)}</h3><p class="body">${esc(d.prob || d.people)}</p></div>
+    <div><h3 class="sub">${esc(d.prob ? t.storyGoal : t.storyTension)}</h3><p class="body">${esc(d.goal || d.tension)}</p></div></div></div></section>
   <section class="chap"><div class="wrap">${label(t.storyProcess)}
-    <ol class="timeline">${d.steps.map((s) => `<li class="tl"><div class="node">${ico(PH[s.ph])}</div><div><p class="ph">${esc(t.phases[s.ph])}</p><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p>${s.how ? `<ul class="how" aria-label="${esc(t.stepHow)}">${s.how.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>` : ''}${s.out ? `<p class="out"><b>${esc(t.stepOut)}</b>${esc(s.out)}</p>` : ''}${im(s.img)}</div></li>`).join('')}</ol></div></section>
+    <ol class="timeline">${d.steps.map((s) => (s.sep ? `<li class="tl-sep"><h3>${esc(s.sep)}</h3></li>` : `<li class="tl"><div class="node">${ico(PH[s.ph])}</div><div><p class="ph">${esc(t.phases[s.ph])}</p><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p>${s.map ? sysMap(s.map) : ''}${s.mods ? modGrid(s.mods, [t.modF, t.modU, t.modP]) : ''}${s.pers ? modGrid(s.pers, [t.perW, t.perN, t.perP], 'pers') : ''}${s.stats ? statGrid(s.stats) : ''}${s.how ? `<ul class="how" aria-label="${esc(t.stepHow)}">${s.how.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>` : ''}${s.out ? `<p class="out"><b>${esc(t.stepOut)}</b>${esc(s.out)}</p>` : ''}${im(s.img)}${s.gal ? `<div class="gal">${s.gal.map((n) => `<div class="fig-img rv"><img src="${img(c.id, n)}" alt="" loading="lazy"></div>`).join('')}</div>` : ''}</div></li>`)).join('')}</ol></div></section>
   <section class="turn"><div class="wrap">${label(t.storyTurn)}${ico('quote', 'ic big')}<blockquote>${esc(d.turn)}</blockquote></div></section>
   <section class="chap"><div class="wrap">${label(t.storyCraft)}
     <div class="craft">${d.craft.map((x) => `<div class="cr${x.img ? '' : ' noimg'}">${im(x.img)}<div><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></div></div>`).join('')}</div></div></section>
@@ -4738,7 +5121,7 @@
 
         let vcat = 'all';
         function renderMini() {
-          const pick = ['memor-io', 'musichive', 'vr-academy'].map((id) =>
+          const pick = ['memor-io', 'financ-io', 'vr-academy'].map((id) =>
             PROJ.find((p) => p.id === id),
           );
           $('mini').innerHTML = pick
@@ -4750,33 +5133,29 @@
         }
         function renderVault() {
           const t = T[lang];
-          const cats = ['all', 'apps', 'musica', 'aprender', 'ferramentas'];
-          const list = PROJ.filter((p) => vcat === 'all' || p.cat === vcat);
+          const posts = POSTS.length
+            ? `<div class="posts">${POSTS.map((p) => `<a class="post-row" href="#post-${esc(p.slug)}"><time datetime="${esc(p.date)}">${esc(fmtDate(p.date))}</time><div><h3>${esc(p.title[lang] || p.title.pt)}</h3><p>${esc(p.summary[lang] || p.summary.pt)}</p></div></a>`).join('')}</div>`
+            : `<div class="empty"><div><div class="icon-tile">${ico('book')}</div><h3>${esc(t.emptyH)}</h3><p>${esc(t.emptyP)}</p></div><a class="btn" href="https://linkedin.com/in/marcelximenes" rel="noopener">${ico('linkedin')}LinkedIn</a></div>`;
+          const gal = GALLERY.length
+            ? `<div class="vgal">${GALLERY.map((g) => `<figure><img src="${esc(g.src)}" alt="${esc(g.alt?.[lang] || '')}" loading="lazy">${g.cap ? `<figcaption>${esc(g.cap[lang] || g.cap.pt)}</figcaption>` : ''}</figure>`).join('')}</div>`
+            : `<div class="empty"><div><h3>${esc(t.galEmptyH)}</h3><p>${esc(t.galEmptyP)}</p></div></div>`;
           $('vault').innerHTML = `<div class="wrap">
-    <div class="vault-head">
-      <div><h1>Vault</h1><p class="lede">${esc(t.vaultLede)}</p></div>
-      <div class="threads">${THREADS[lang].map((x) => `<div class="th"><div class="icon-tile">${ico(x.ic)}</div><div><b>${esc(x.b)}</b><span>${esc(x.s)}</span></div></div>`).join('')}</div>
-    </div>
+    <div class="vault-head one"><div><h1>Vault</h1><p class="lede">${esc(t.vaultLede)}</p>
+      <nav class="subnav" aria-label="Vault"><a class="chip" href="#vault-projetos">Side projects</a><a class="chip" href="#vault-journal">Journal</a><a class="chip" href="#vault-galeria">Gallery</a></nav></div></div>
     <section class="band" id="vault-projetos" style="padding-bottom:0">
-      <h2>${esc(t.projects)}</h2>
-      <div class="subnav" role="group" aria-label="${esc(t.projects)}">${cats.map((c) => `<button type="button" class="chip" data-cat="${c}" aria-pressed="${c === vcat}">${esc(c === 'all' ? t.all2 : t.cats[c])}</button>`).join('')}</div>
-      <div class="pgrid">${list
-        .map((p) => {
-          const d = p[lang];
-          const i = PROJ.indexOf(p) + 1;
-          return `<article class="proj" id="p-${p.id}"><div class="art">${media(p, i)}</div><div class="tx"><h3>${esc(p.name)}</h3><p class="one">${esc(d.one)}</p><ul>${d.does.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><div class="tags">${p.tags.map((x) => `<span>${esc(x)}</span>`).join('')}</div></div></article>`;
-        })
-        .join('')}</div>
+      <h2>Side projects</h2>
+      <div class="pgrid">${PROJ.map((p, k) => {
+        const d = p[lang];
+        return `<article class="proj" id="p-${p.id}"><div class="art">${media(p, k + 1)}</div><div class="tx"><h3>${esc(p.name)}</h3><p class="one">${esc(d.one)}</p><ul>${d.does.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><div class="tags">${p.tags.map((x) => `<span>${esc(x)}</span>`).join('')}</div></div></article>`;
+      }).join('')}</div>
+    </section>
+    <section class="band" id="vault-journal" style="padding-bottom:0">
+      <h2>Journal</h2><p class="lede">${esc(t.journalLede)}</p>${posts}
+    </section>
+    <section class="band" id="vault-galeria">
+      <h2>Gallery</h2><p class="lede">${esc(t.galLede)}</p>${gal}
     </section>
   </div>`;
-          $('vault')
-            .querySelectorAll('[data-cat]')
-            .forEach((b) =>
-              b.addEventListener('click', () => {
-                vcat = b.dataset.cat;
-                renderVault();
-              }),
-            );
         }
         function renderJournal() {
           const t = T[lang];
@@ -4804,7 +5183,7 @@
         function renderPost(p) {
           const t = T[lang];
           $('post').innerHTML =
-            `<div class="wrap case-top"><a class="back" href="#journal">${ico('back')} ${esc(t.backJournal)}</a>
+            `<div class="wrap case-top"><a class="back" href="#vault-journal">${ico('back')} ${esc(t.backJournal)}</a>
     <p class="kicker" style="margin-top:20px"><time datetime="${esc(p.date)}">${esc(fmtDate(p.date))}</time></p>
     <h1 style="max-width:24ch">${esc(p.title[lang] || p.title.pt)}</h1>
     <div class="post-body">${(p.body[lang] || p.body.pt).map((x) => `<p>${esc(x)}</p>`).join('')}</div></div>
@@ -5181,6 +5560,10 @@
 
         let view = 'home';
         function route() {
+          if (location.hash === '#journal') {
+            location.replace('#vault-journal');
+            return;
+          }
           const h = location.hash.slice(1);
           const prev = view;
           const i = CASES.findIndex((c) => c.id === h);
