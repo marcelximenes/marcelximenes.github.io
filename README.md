@@ -10,6 +10,12 @@ Substitui o [portfólio anterior](https://portfolio.marcelximenes.workers.dev/).
 > hoje é um tema escuro básico (fundo preto, tiles/CTA em alto contraste)
 > definido a partir de referências visuais, não um design system completo.
 
+> **Atualização de 01/12/2026:** o site publicado agora é a página única
+> `src/index.html` (versão nova, com a paleta do Work.io, PT/EN, 6 cases e
+> projetos próprios), com as imagens em `public/images/`. Os módulos em
+> `src/js/` e os testes são da versão anterior e não entram no build; dá para
+> mover para legado depois. NIDUS e Frontline saíram do site (decisão do Marcel).
+
 ## Stack
 
 - **JavaScript vanilla** (ES modules), sem framework de UI
